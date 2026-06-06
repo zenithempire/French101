@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French 101 — Zenith Empire | FUHAS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy2: #0F1F3D;
+    --navy3: #162544;
+    --gold: #C9A84C;
+    --gold2: #E8C96A;
+    --gold3: #F5E199;
+    --sky: #4A90D9;
+    --sky2: #6BAEE8;
+    --white: #FFFFFF;
+    --offwhite: #F5F3EE;
+    --muted: #8A9BB5;
+    --success: #2ECC71;
+    --danger: #E74C3C;
+    --warn: #F39C12;
+    --card: rgba(15,31,61,0.85);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(74,144,217,0.07) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; position: relative; z-index: 1; }
+  .screen.active { display: block; }
+
+  /* ─── HOME ─── */
+  #home {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 80px;
+    background: var(--navy);
+  }
+  #home.active { display: flex; }
+  .home-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold2) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .home-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  .home-sub span { color: var(--gold); font-weight: 600; }
+  .stats-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 36px;
+    width: 100%;
+    max-width: 500px;
+  }
+  .stat-card {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius-sm);
+    padding: 16px 12px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--gold2);
+    display: block;
+  }
+  .stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .modules-grid {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .module-card {
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--gold), var(--sky));
+    border-radius: 4px 0 0 4px;
+  }
+  .module-card:hover, .module-card:active {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .module-num {
+    font-size: 0.65rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .module-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .module-sub { font-size: 0.8rem; color: var(--muted); }
+  .module-progress {
+    margin-top: 12px;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .module-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--sky));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .module-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .module-units { font-size: 0.72rem; color: var(--muted); }
+  .module-score { font-size: 0.72rem; color: var(--gold); font-weight: 600; font-family: 'DM Mono', monospace; }
+
+  /* ─── MODULE SCREEN ─── */
+  #module-screen { padding: 0; }
+  .screen-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .back-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .back-btn:hover { background: rgba(201,168,76,0.2); }
+  .screen-title-block { flex: 1; }
+  .screen-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .screen-subtitle { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .units-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .unit-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .unit-card:hover { border-color: rgba(74,144,217,0.3); transform: translateX(4px); }
+  .unit-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sky), var(--navy3));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .unit-info { flex: 1; }
+  .unit-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 3px; }
+  .unit-detail { font-size: 0.72rem; color: var(--muted); }
+  .unit-arrow { color: var(--muted); font-size: 0.9rem; }
+  .unit-score-badge {
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── UNIT SCREEN ─── */
+  #unit-screen { padding: 0; }
+  .unit-hero {
+    background: linear-gradient(135deg, var(--navy2), var(--navy3));
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 24px 20px;
+  }
+  .unit-hero-tag { font-size: 0.65rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 8px; }
+  .unit-hero-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+  .unit-hero-sub { font-size: 0.8rem; color: var(--muted); }
+  .mode-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    background: var(--navy2);
+    position: sticky; top: 69px; z-index: 40;
+  }
+  .mode-tab {
+    flex: 1;
+    padding: 14px 8px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .mode-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-content { display: none; padding: 20px; }
+  .tab-content.active { display: block; }
+
+  /* ─── STUDY MODE ─── */
+  .section-title {
+    font-size: 0.68rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+  }
+  .study-question {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sky);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .q-text { font-size: 0.88rem; line-height: 1.6; color: var(--offwhite); }
+  .q-answer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.83rem;
+    color: var(--success);
+    line-height: 1.6;
+    display: none;
+  }
+  .q-answer.visible { display: block; }
+  .reveal-btn {
+    margin-top: 10px;
+    background: rgba(46,204,113,0.1);
+    border: 1px solid rgba(46,204,113,0.2);
+    color: var(--success);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reveal-btn:hover { background: rgba(46,204,113,0.2); }
+  .tip-card {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tip-card.mistake { border-left: 3px solid var(--danger); }
+  .tip-card.trick { border-left: 3px solid var(--gold); }
+  .tip-icon { font-size: 1.2rem; margin-top: 1px; flex-shrink: 0; }
+  .tip-text { font-size: 0.85rem; line-height: 1.6; color: var(--offwhite); }
+  .tip-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tip-card.mistake .tip-label { color: var(--danger); }
+  .tip-card.trick .tip-label { color: var(--gold); }
+
+  /* ─── EXAM MODE ─── */
+  .exam-setup {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .exam-setup-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+  .exam-setup-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+  .exam-config { margin-bottom: 28px; }
+  .config-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .config-options { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .config-opt {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .config-opt.selected, .config-opt:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .start-exam-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px 36px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .start-exam-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+  .exam-active { display: none; }
+  .exam-active.visible { display: block; }
+  .exam-progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .exam-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--sky));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .exam-counter { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--muted); }
+  .exam-timer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .exam-question-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .exam-q-text { font-size: 0.95rem; line-height: 1.7; color: var(--white); margin-bottom: 20px; }
+  .exam-options { display: flex; flex-direction: column; gap: 10px; }
+  .exam-opt {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--offwhite);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+  .exam-opt:hover { border-color: rgba(74,144,217,0.4); background: rgba(74,144,217,0.05); }
+  .exam-opt.correct { border-color: var(--success); background: rgba(46,204,113,0.1); color: var(--success); }
+  .exam-opt.wrong { border-color: var(--danger); background: rgba(231,76,60,0.1); color: var(--danger); }
+  .exam-opt.disabled { pointer-events: none; }
+  .opt-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .next-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--sky), var(--navy3));
+    border: none;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: none;
+    transition: all 0.2s;
+  }
+  .next-btn.visible { display: block; }
+  .next-btn:hover { opacity: 0.9; }
+  .explanation-box {
+    background: rgba(74,144,217,0.08);
+    border: 1px solid rgba(74,144,217,0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 0.82rem;
+    color: var(--sky2);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .explanation-box.visible { display: block; }
+
+  /* ─── RESULTS ─── */
+  .results-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .results-screen.visible { display: block; }
+  .results-emoji { font-size: 4rem; margin-bottom: 16px; }
+  .results-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+  .results-score-big {
+    font-family: 'DM Mono', monospace;
+    font-size: 3.5rem;
+    font-weight: 500;
+    color: var(--gold2);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .results-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; }
+  .results-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .rb-card {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .rb-num { font-family: 'DM Mono', monospace; font-size: 1.6rem; font-weight: 500; margin-bottom: 4px; }
+  .rb-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .retry-btn {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 12px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.2s;
+  }
+  .retry-btn:hover { background: rgba(201,168,76,0.2); }
+  .home-btn2 {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .home-btn2:hover { transform: translateY(-2px); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.4s ease forwards; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .pulse { animation: pulse 1.5s ease infinite; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ HOME ═══════════════════════════════════════ -->
+<div id="home" class="screen active">
+  <div class="home-header fade-up">
+    <div class="brand-badge">⚡ Zenith Empire · FUHAS</div>
+    <h1 class="home-title">French 101</h1>
+    <p class="home-sub"><span>FRN 101</span> · 100 Level · First Semester · Interactive Study App</p>
+  </div>
+  <div class="stats-bar fade-up">
+    <div class="stat-card">
+      <span class="stat-num" id="stat-modules">5</span>
+      <span class="stat-label">Modules</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="stat-units">20</span>
+      <span class="stat-label">Units</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="stat-questions">340</span>
+      <span class="stat-label">Questions</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" id="stat-done">0%</span>
+      <span class="stat-label">Progress</span>
+    </div>
+  </div>
+  <div class="modules-grid fade-up" id="modules-grid"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ MODULE ═══════════════════════════════════════ -->
+<div id="module-screen" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="screen-title-block">
+      <div class="screen-title" id="mod-screen-title"></div>
+      <div class="screen-subtitle" id="mod-screen-sub"></div>
+    </div>
+  </div>
+  <div class="units-list" id="units-list"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ UNIT ═══════════════════════════════════════ -->
+<div id="unit-screen" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" id="unit-back-btn">←</button>
+    <div class="screen-title-block">
+      <div class="screen-title" id="unit-screen-title"></div>
+      <div class="screen-subtitle" id="unit-screen-sub"></div>
+    </div>
+  </div>
+  <div class="unit-hero">
+    <div class="unit-hero-tag" id="unit-hero-tag"></div>
+    <div class="unit-hero-title" id="unit-hero-title"></div>
+    <div class="unit-hero-sub" id="unit-hero-sub"></div>
+  </div>
+  <div class="mode-tabs">
+    <div class="mode-tab active" data-tab="study" onclick="switchTab('study')">📖 Study</div>
+    <div class="mode-tab" data-tab="exam" onclick="switchTab('exam')">✏️ Exam</div>
+    <div class="mode-tab" data-tab="mistakes" onclick="switchTab('mistakes')">⚠️ Mistakes</div>
+    <div class="mode-tab" data-tab="tricks" onclick="switchTab('tricks')">🎯 Tricks</div>
+  </div>
+
+  <!-- STUDY TAB -->
+  <div id="tab-study" class="tab-content active">
+    <div class="section-title">17 Past Questions</div>
+    <div id="study-questions-list"></div>
+  </div>
+
+  <!-- EXAM TAB -->
+  <div id="tab-exam" class="tab-content">
+    <div class="exam-setup" id="exam-setup">
+      <div class="exam-setup-title">Exam Mode</div>
+      <p class="exam-setup-sub">Test yourself under real exam conditions. Questions are randomised. Timer is optional.</p>
+      <div class="exam-config">
+        <div class="config-label">Number of Questions</div>
+        <div class="config-options">
+          <div class="config-opt selected" data-qcount="5" onclick="selectConfig(this,'qcount')">5 Qs</div>
+          <div class="config-opt" data-qcount="10" onclick="selectConfig(this,'qcount')">10 Qs</div>
+          <div class="config-opt" data-qcount="17" onclick="selectConfig(this,'qcount')">All 17</div>
+        </div>
+      </div>
+      <div class="exam-config">
+        <div class="config-label">Timer</div>
+        <div class="config-options">
+          <div class="config-opt selected" data-timer="none" onclick="selectConfig(this,'timer')">No Timer</div>
+          <div class="config-opt" data-timer="30" onclick="selectConfig(this,'timer')">30s/Q</div>
+          <div class="config-opt" data-timer="60" onclick="selectConfig(this,'timer')">60s/Q</div>
+        </div>
+      </div>
+      <button class="start-exam-btn" onclick="startExam()">Start Exam →</button>
+    </div>
+    <div class="exam-active" id="exam-active">
+      <div class="exam-progress-bar"><div class="exam-progress-fill" id="exam-prog"></div></div>
+      <div class="exam-header">
+        <span class="exam-counter" id="exam-counter">Q 1 / 5</span>
+        <span class="exam-timer" id="exam-timer" style="display:none">⏱ 30</span>
+      </div>
+      <div class="exam-question-card">
+        <div class="exam-q-text" id="exam-q-text"></div>
+        <div class="exam-options" id="exam-options"></div>
+      </div>
+      <div class="explanation-box" id="exam-explanation"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+    <div class="results-screen" id="results-screen">
+      <div class="results-emoji" id="results-emoji">🎉</div>
+      <div class="results-title" id="results-title">Excellent!</div>
+      <span class="results-score-big" id="results-score-big">--/--</span>
+      <div class="results-label" id="results-label"></div>
+      <div class="results-breakdown">
+        <div class="rb-card">
+          <div class="rb-num" id="rb-correct" style="color:var(--success)">0</div>
+          <div class="rb-label">Correct</div>
+        </div>
+        <div class="rb-card">
+          <div class="rb-num" id="rb-wrong" style="color:var(--danger)">0</div>
+          <div class="rb-label">Wrong</div>
+        </div>
+        <div class="rb-card">
+          <div class="rb-num" id="rb-pct" style="color:var(--gold)">0%</div>
+          <div class="rb-label">Score</div>
+        </div>
+        <div class="rb-card">
+          <div class="rb-num" id="rb-time" style="color:var(--sky)">0s</div>
+          <div class="rb-label">Time</div>
+        </div>
+      </div>
+      <button class="retry-btn" onclick="retryExam()">↺ Retry</button>
+      <button class="home-btn2" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+
+  <!-- MISTAKES TAB -->
+  <div id="tab-mistakes" class="tab-content">
+    <div class="section-title">5 Common Student Mistakes</div>
+    <div id="mistakes-list"></div>
+  </div>
+
+  <!-- TRICKS TAB -->
+  <div id="tab-tricks" class="tab-content">
+    <div class="section-title">5 Lecturer Tricks to Watch</div>
+    <div id="tricks-list"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  FULL COURSE DATA — French 101
+// ═══════════════════════════════════════════════════════════════
+const COURSE = {
+  modules: [
+    {
+      id: 0,
+      num: "Module 1",
+      name: "Les Substantifs",
+      sub: "The Substantives",
+      icon: "🔤",
+      units: [
+        {
+          id: "1-1",
+          name: "L'Article",
+          sub: "Articles",
+          icon: "📌",
+          topics: "Definite, Indefinite, Partitive articles · Contraction rules",
+          questions: [
+            { q: "What is the definite article used before a singular masculine noun in French?", opts: ["le","la","l'","les"], ans: 0, exp: "'Le' is the masculine singular definite article. E.g. le livre (the book)." },
+            { q: "Which definite article is used before ALL plural nouns regardless of gender?", opts: ["le","la","l'","les"], ans: 3, exp: "'Les' is used for all plural nouns, both masculine and feminine." },
+            { q: "What is the correct article for 'école' (school) — a feminine noun beginning with a vowel?", opts: ["le","la","l'","les"], ans: 2, exp: "Before a vowel sound, both 'le' and 'la' become 'l'' (elision). So: l'école." },
+            { q: "The indefinite article for a singular masculine noun is:", opts: ["un","une","des","du"], ans: 0, exp: "'Un' is the masculine singular indefinite article. E.g. un stylo (a pen)." },
+            { q: "The indefinite article for a singular feminine noun is:", opts: ["un","une","des","de"], ans: 1, exp: "'Une' is the feminine singular indefinite article. E.g. une chaise (a chair)." },
+            { q: "Which partitive article is used before a masculine singular noun beginning with a consonant?", opts: ["du","de la","de l'","des"], ans: 0, exp: "'Du' = de + le. Used before masculine singular nouns. E.g. du pain (some bread)." },
+            { q: "Which partitive article is used before a feminine singular noun?", opts: ["du","de la","de l'","des"], ans: 1, exp: "'De la' is the partitive for feminine singular nouns. E.g. de la viande (some meat)." },
+            { q: "After a negation (ne…pas), partitive and indefinite articles change to:", opts: ["du / une","de / d'","des / un","de la / la"], ans: 1, exp: "After negation, all partitive and indefinite articles become 'de' (or 'd'' before a vowel). E.g. Je n'ai pas de pain." },
+            { q: "What is the contraction of 'de + le'?", opts: ["de le","du","del","d'le"], ans: 1, exp: "'De + le' contracts to 'du'. This is mandatory in French. E.g. le livre du professeur." },
+            { q: "What is the contraction of 'de + les'?", opts: ["de les","des","d'les","deles"], ans: 1, exp: "'De + les' contracts to 'des'. E.g. les livres des étudiants (the students' books)." },
+            { q: "What is the contraction of 'à + le'?", opts: ["à le","al","au","à l'"], ans: 2, exp: "'À + le' contracts to 'au'. E.g. Je vais au marché (I'm going to the market)." },
+            { q: "What is the contraction of 'à + les'?", opts: ["à les","als","aux","àles"], ans: 2, exp: "'À + les' contracts to 'aux'. E.g. Je parle aux étudiants (I speak to the students)." },
+            { q: "Which statement about the partitive article 'des' is correct?", opts: ["Only used for masculine plurals","Used for all plural nouns when expressing indefinite quantity","Same as the indefinite article 'des'","Only used after verbs of motion"], ans: 1, exp: "'Des' as a partitive is used before plural nouns to mean 'some'. E.g. Il mange des fruits." },
+            { q: "In the sentence 'Il boit __ café', which partitive is correct?", opts: ["de la","du","de l'","un"], ans: 1, exp: "'Café' is masculine. The partitive before masculine nouns is 'du'. → Il boit du café." },
+            { q: "In 'Elle mange __ eau', which article is used?", opts: ["de la","du","de l'","des"], ans: 2, exp: "'Eau' (water) is feminine and starts with a vowel sound, so 'de l'' is used." },
+            { q: "Which article correctly fills: 'J'ai __ amis'? (I have some friends)", opts: ["des","de","du","les"], ans: 0, exp: "Indefinite plural = 'des'. J'ai des amis = I have some friends." },
+            { q: "Which rule governs when 'l'' replaces 'le' or 'la'?", opts: ["Before all nouns","Before nouns beginning with a vowel or mute h","Before plural nouns","Before adjectives only"], ans: 1, exp: "Elision happens before any word starting with a vowel sound or mute 'h'. E.g. l'homme, l'école." },
+          ],
+          mistakes: [
+            "Using 'le' or 'la' instead of 'l'' before vowels. E.g. writing 'la école' instead of 'l'école'.",
+            "Forgetting that after negation all articles become 'de/d''. E.g. writing 'Je n'ai pas des livres' instead of '...de livres'.",
+            "Confusing 'du' (partitive) with 'du' (contraction of de + le). They look the same but come from different rules.",
+            "Using 'des' as both indefinite plural AND partitive interchangeably without understanding context.",
+            "Forgetting that 'à + le → au' and 'à + les → aux' are mandatory contractions — leaving them uncontracted is a grammatical error.",
+          ],
+          tricks: [
+            "Examiners test elision by placing a noun starting with 'h aspiré' (e.g. 'le hibou' — no elision) vs 'h muet' (l'homme — elision applies). Know the difference.",
+            "A common MCQ trap: asking whether 'des' in 'J'ai des livres' is a partitive or indefinite article. Answer: indefinite plural.",
+            "Examiners give a sentence after negation and ask you to choose the article — always pick 'de/d'' for partitive/indefinite contexts after 'ne...pas'.",
+            "Watch for sentences like 'Je vais __ cinéma'. Many students write 'à le' — the correct answer is 'au'.",
+            "When a feminine noun starts with a vowel, the definite article is 'l'' not 'la'. Examiners put both as options to trap students.",
+          ]
+        },
+        {
+          id: "1-2",
+          name: "Les Noms",
+          sub: "Nouns",
+          icon: "🏷️",
+          topics: "Gender · Singular & Plural formation · Rules & Exceptions",
+          questions: [
+            { q: "In French, nouns are classified by:", opts: ["Size and shape","Gender (masculine/feminine)","Importance and usage","Verb type"], ans: 1, exp: "French nouns have grammatical gender: masculine (m.) or feminine (f.). This affects articles and adjectives." },
+            { q: "Most nouns ending in '-tion' are:", opts: ["Masculine","Feminine","Neutral","Variable"], ans: 1, exp: "Nouns ending in '-tion' (like nation, éducation) are almost always feminine." },
+            { q: "Most nouns ending in '-eur' are:", opts: ["Masculine","Feminine","Both genders","Plural"], ans: 0, exp: "Nouns ending in '-eur' (like professeur, directeur) are generally masculine." },
+            { q: "The general rule for forming the plural of French nouns is:", opts: ["Add '-es'","Add '-s'","Double the final consonant","Add '-ux'"], ans: 1, exp: "Most French nouns form their plural by adding '-s'. E.g. livre → livres." },
+            { q: "Nouns ending in '-eau' form their plural by adding:", opts: ["-s","-es","-x","-ux"], ans: 2, exp: "Nouns ending in '-eau' add '-x' in the plural. E.g. gâteau → gâteaux." },
+            { q: "Nouns ending in '-al' generally form their plural by changing to:", opts: ["-als","-aux","-ales","-alls"], ans: 1, exp: "Most '-al' nouns change to '-aux'. E.g. animal → animaux. Exception: bal → bals." },
+            { q: "Which of the following is a feminine noun?", opts: ["le soleil","la lune","le livre","le mur"], ans: 1, exp: "'La lune' (the moon) is feminine. The others are masculine." },
+            { q: "Nouns ending in '-ment' are usually:", opts: ["Feminine","Masculine","Plural","Invariable"], ans: 1, exp: "Nouns ending in '-ment' like gouvernement, appartement are masculine." },
+            { q: "The plural of 'le journal' is:", opts: ["les journals","les journaux","les journales","les journal"], ans: 1, exp: "Journal ends in '-al' so its plural is 'journaux'." },
+            { q: "Which suffix typically indicates a feminine noun?", opts: ["-eur","-oir","-esse","-ment"], ans: 2, exp: "Suffixes like '-esse' (princesse, maîtresse) are typically feminine." },
+            { q: "Nouns ending in '-s', '-x', or '-z' in the singular:", opts: ["Add extra -s in plural","Add -x in plural","Remain unchanged in plural","Double the final letter"], ans: 2, exp: "If a noun already ends in -s, -x, or -z, it stays the same in plural. E.g. la voix → les voix." },
+            { q: "The word 'eau' (water) is:", opts: ["Masculine singular","Feminine singular","Masculine plural","Feminine plural"], ans: 1, exp: "'L'eau' is feminine singular. Its plural is 'les eaux'." },
+            { q: "Which of these nouns is masculine?", opts: ["la fenêtre","la porte","le tableau","la table"], ans: 2, exp: "'Le tableau' (the board/picture) is masculine. The others are feminine." },
+            { q: "The plural of 'un œil' (an eye) is irregular — it is:", opts: ["des œils","des yeux","des œilx","des yeux"], ans: 1, exp: "'Œil' has an irregular plural: 'yeux'. This is one of the most tested irregulars." },
+            { q: "Nouns ending in '-eur' that refer to an action or quality (not a person) are often:", opts: ["Masculine","Feminine","Always plural","Invariable"], ans: 1, exp: "Abstract nouns ending in '-eur' like 'chaleur' (heat), 'douleur' (pain) are feminine." },
+            { q: "The noun 'le/la touriste' (tourist) is:", opts: ["Always masculine","Always feminine","Can be both genders depending on the person","Has no gender"], ans: 2, exp: "Some nouns like 'touriste', 'élève', 'artiste' are épicènes — the same form for both genders, distinguished only by the article." },
+            { q: "Which noun has an irregular plural form?", opts: ["livre → livres","chat → chats","travail → travaux","porte → portes"], ans: 2, exp: "'Travail → travaux' is irregular (like 'vitrail → vitraux'). The others follow the standard rule." },
+          ],
+          mistakes: [
+            "Assuming gender based on real-world logic (e.g. 'le bébé' is masculine even if baby is a girl). Grammatical gender must be memorised.",
+            "Applying '-s' plural to all nouns without checking for '-eau → -eaux' and '-al → -aux' exceptions.",
+            "Forgetting that nouns already ending in '-s'/'-x'/'-z' don't change in the plural.",
+            "Confusing 'les yeux' (eyes) and writing 'les œils' — irregular plurals must be memorised.",
+            "Treating all '-eur' nouns as masculine — forgetting that abstract '-eur' nouns (chaleur, douleur) are feminine.",
+          ],
+          tricks: [
+            "Examiners often test the irregular plural 'œil → yeux'. Expect an MCQ where 'les œils' is a trap option.",
+            "A favourite trick: nouns ending in '-al' in sentences asking for plural. Know all the exceptions (bal, festival, carnaval → -als).",
+            "Gender questions may use a word with a misleading ending — e.g. 'le musée' ends in '-ée' (often feminine) but is masculine.",
+            "Some nouns change meaning with gender: 'le tour' (tour/turn) vs 'la tour' (tower). Examiners exploit this.",
+            "Questions on '-eur' nouns: distinguish between agent nouns (le professeur — masculine) and abstract nouns (la chaleur — feminine).",
+          ]
+        },
+        {
+          id: "1-3",
+          name: "Les Pronoms",
+          sub: "Pronouns",
+          icon: "👤",
+          topics: "Personal · Subject · Object · Reflexive · Demonstrative · Possessive",
+          questions: [
+            { q: "What is the French subject pronoun for 'we'?", opts: ["vous","on","nous","ils"], ans: 2, exp: "'Nous' = we. 'Vous' = you (plural/formal). 'On' is informal we in spoken French." },
+            { q: "Which pronoun is used for 'they' (mixed gender or all masculine group)?", opts: ["elles","ils","on","vous"], ans: 1, exp: "'Ils' is used for a masculine group or mixed gender group. 'Elles' is for all-feminine groups." },
+            { q: "The direct object pronoun for 'him/it (masculine)' is:", opts: ["lui","le","la","y"], ans: 1, exp: "'Le' replaces a masculine direct object. E.g. Je le vois. (I see him/it)." },
+            { q: "The direct object pronoun for 'her/it (feminine)' is:", opts: ["lui","le","la","y"], ans: 2, exp: "'La' replaces a feminine direct object. E.g. Je la connais. (I know her)." },
+            { q: "Which pronoun replaces indirect objects meaning 'to him/to her'?", opts: ["le","la","lui","leur"], ans: 2, exp: "'Lui' replaces indirect object pronouns (à lui / à elle). E.g. Je lui parle. (I speak to him/her)." },
+            { q: "The reflexive pronoun for 'nous' is:", opts: ["me","te","nous","se"], ans: 2, exp: "With 'nous', the reflexive is 'nous'. E.g. Nous nous lavons. (We wash ourselves)." },
+            { q: "Which demonstrative pronoun means 'this one' (masculine singular)?", opts: ["celle","ceux","celui","cela"], ans: 2, exp: "'Celui' is the masculine singular demonstrative pronoun meaning 'this one / the one'." },
+            { q: "Which demonstrative pronoun means 'this one' (feminine singular)?", opts: ["ceux","celle","celui","celles"], ans: 1, exp: "'Celle' is the feminine singular form." },
+            { q: "The possessive pronoun for 'mine' (masculine singular) is:", opts: ["le mien","la mienne","les miens","mon"], ans: 0, exp: "'Le mien' = mine (masculine singular). E.g. Ce livre est le mien. (This book is mine.)" },
+            { q: "In 'Je me lève', what type of pronoun is 'me'?", opts: ["Direct object","Indirect object","Reflexive","Subject"], ans: 2, exp: "'Me' here is reflexive — the subject performs the action on themselves: I get myself up." },
+            { q: "The pronoun 'y' in French replaces:", opts: ["A person (indirect object)","A place or noun preceded by 'à'","A direct object","A reflexive verb"], ans: 1, exp: "'Y' replaces a location or a noun after 'à'. E.g. J'y vais = I'm going there." },
+            { q: "The pronoun 'en' in French replaces:", opts: ["A noun after 'de'","A direct object pronoun","A reflexive","A subject"], ans: 0, exp: "'En' replaces a noun introduced by 'de', 'du', 'de la', 'des'. E.g. J'en mange. (I eat some of it.)" },
+            { q: "What is the correct order of double object pronouns in a sentence?", opts: ["Indirect then direct","Subject + indirect + direct + verb","Subject + direct + indirect + verb","Subject + me/te/se/nous/vous → le/la/les → lui/leur"], ans: 3, exp: "Order: me/te/se/nous/vous precede le/la/les, which precede lui/leur." },
+            { q: "Which pronoun is used as a formal 'you' (singular or plural)?", opts: ["tu","on","vous","ils"], ans: 2, exp: "'Vous' is both the plural 'you' and the formal singular 'you'." },
+            { q: "'Cela' and 'ça' are:", opts: ["Subject pronouns","Neutral demonstrative pronouns","Possessive pronouns","Reflexive pronouns"], ans: 1, exp: "'Cela/ça' = 'that/it' — neutral demonstratives used for general ideas or things." },
+            { q: "In the sentence 'Donne-le-lui', what does 'lui' refer to?", opts: ["Direct object","Subject","Indirect object (to him/her)","Reflexive"], ans: 2, exp: "In imperative + pronouns: direct object comes first, then indirect. 'Lui' = to him/her." },
+            { q: "The possessive pronoun 'les leurs' means:", opts: ["Mine","Theirs (plural)","Yours","Ours"], ans: 1, exp: "'Les leurs' = theirs (plural), referring to multiple things belonging to them." },
+          ],
+          mistakes: [
+            "Confusing 'lui' (indirect object — to him/her) with 'le/la' (direct object — him/her).",
+            "Using 'tu' in formal situations — in exams, formal address requires 'vous'.",
+            "Placing object pronouns after the verb in affirmative sentences. They go BEFORE the verb except in the imperative.",
+            "Forgetting that 'y' and 'en' are also pronouns — treating them only as adverbs.",
+            "Mixing up 'celui/celle/ceux/celles' — not matching the gender and number of the noun they replace.",
+          ],
+          tricks: [
+            "Examiners test double pronoun order. Memorise: me/te/se/nous/vous → le/la/les → lui/leur → y → en.",
+            "A common trap: 'Je parle à Marie' → replaced with 'Je lui parle' (not 'Je la parle'). The verb 'parler à' takes an indirect object.",
+            "Questions on demonstrative pronouns may give 'ceux' and 'celui' as options — know that 'ceux' is masculine plural.",
+            "'On' is frequently tested: it can mean 'one', 'we' (informal), or 'people in general'. Examiners ask you to identify its meaning in context.",
+            "Possessive pronouns must agree with the OBJECT owned, not the owner. 'Son livre' could be his or her book — the article 'son' agrees with 'livre' (masc.).",
+          ]
+        },
+        {
+          id: "1-4",
+          name: "Les Adjectifs",
+          sub: "Adjectives and Their Functions",
+          icon: "🎨",
+          topics: "Agreement · Position · Descriptive/Possessive/Demonstrative · Comparative/Superlative",
+          questions: [
+            { q: "French adjectives must agree with the noun they modify in:", opts: ["Number only","Gender only","Gender and number","Person and tense"], ans: 2, exp: "Adjectives agree in both gender (masculine/feminine) and number (singular/plural) with their nouns." },
+            { q: "The feminine form of 'petit' (small) is:", opts: ["petis","petite","petites","petit"], ans: 1, exp: "Most adjectives add '-e' to form the feminine. Petit → petite." },
+            { q: "The plural of 'beau' (beautiful/handsome) is:", opts: ["beaus","beaux","belles","belle"], ans: 1, exp: "'Beau' → 'beaux' in the masculine plural. Feminine: belle → belles." },
+            { q: "Most French adjectives are placed:", opts: ["Before the noun","After the noun","Either position with no change in meaning","Only at the end of the sentence"], ans: 1, exp: "Most adjectives follow the noun. E.g. une voiture rouge (a red car)." },
+            { q: "Which group of adjectives is placed BEFORE the noun? (BAGS rule)", opts: ["Colour, nationality, size","Beauty, Age, Goodness/Badness, Size","Shape, material, origin","All adjectives"], ans: 1, exp: "BAGS adjectives (Beauty, Age, Goodness, Size) precede the noun. E.g. un grand homme, une belle femme." },
+            { q: "The demonstrative adjective for a masculine singular noun is:", opts: ["ce/cet","cette","ces","son"], ans: 0, exp: "'Ce' before consonants, 'cet' before vowels/mute h. E.g. ce livre, cet homme." },
+            { q: "The demonstrative adjective for a feminine singular noun is:", opts: ["ce","cet","cette","ces"], ans: 2, exp: "'Cette' is used with feminine singular nouns. E.g. cette femme (this woman)." },
+            { q: "The possessive adjective for 'his/her' before a masculine singular noun is:", opts: ["sa","ses","son","mon"], ans: 2, exp: "'Son' is used for masculine singular nouns (his/her book = son livre) regardless of the owner's gender." },
+            { q: "The possessive adjective for 'our' (plural) is:", opts: ["mon/ma","notre","nos","votre"], ans: 2, exp: "'Nos' is the plural possessive for 'our'. Notre is singular. E.g. nos livres (our books)." },
+            { q: "The comparative of superiority in French is formed with:", opts: ["aussi...que","moins...que","plus...que","autant...que"], ans: 2, exp: "'Plus + adjective + que' = more…than. E.g. Il est plus grand que moi." },
+            { q: "The comparative of equality is:", opts: ["plus...que","moins...que","aussi...que","autant...que"], ans: 2, exp: "'Aussi + adjective + que' = as…as. E.g. Elle est aussi intelligente que lui." },
+            { q: "The superlative form 'the most beautiful' (feminine) is:", opts: ["la plus belle","le plus belle","la plus beau","les plus belle"], ans: 0, exp: "Superlative = definite article + plus/moins + adjective. La plus belle = the most beautiful (f.)." },
+            { q: "The irregular comparative of 'bon' (good) is:", opts: ["plus bon","meilleur","mieux","plus bien"], ans: 1, exp: "'Bon' has an irregular comparative: 'meilleur' (better). 'Mieux' is the comparative of 'bien' (adverb)." },
+            { q: "The adjective 'beau' changes to which form before a masculine singular noun beginning with a vowel?", opts: ["beau","bel","belle","beaux"], ans: 1, exp: "'Beau' becomes 'bel' before a vowel/mute h: un bel homme, un bel arbre." },
+            { q: "Which sentence correctly places the adjective?", opts: ["une rouge voiture","une voiture rouge","rouge voiture","voiture une rouge"], ans: 1, exp: "Colour adjectives follow the noun: une voiture rouge (a red car)." },
+            { q: "The possessive adjective 'sa' is used before:", opts: ["Masculine singular nouns","Feminine singular nouns not beginning with a vowel","All plural nouns","Nouns beginning with a vowel"], ans: 1, exp: "'Sa' = her/his (feminine noun). But before a feminine noun starting with a vowel, use 'son'. E.g. son amie." },
+            { q: "What is the superlative of 'mauvais' (bad)?", opts: ["plus mauvais / le plus mauvais","le pire","pire","le moins mauvais"], ans: 1, exp: "'Mauvais' has an irregular superlative: 'le pire' (the worst). 'Le plus mauvais' is also acceptable but less preferred." },
+          ],
+          mistakes: [
+            "Forgetting to change adjectives before feminine nouns — writing 'un petit fille' instead of 'une petite fille'.",
+            "Placing colour adjectives before the noun (English influence). In French they follow: 'une robe rouge', not 'une rouge robe'.",
+            "Using 'son/sa/ses' and matching them to the owner's gender instead of the noun's gender.",
+            "Confusing 'meilleur' (better — adjective) with 'mieux' (better — adverb). Both mean 'better' but are not interchangeable.",
+            "Forgetting that 'beau' → 'bel' before a masculine noun beginning with a vowel or mute h.",
+          ],
+          tricks: [
+            "Examiners test 'bon → meilleur' vs 'bien → mieux'. The trap is asking for the comparative in a sentence with a verb (adverb context = mieux).",
+            "A typical exam question: 'Quel est le superlatif de mauvais?' — Know that both 'le plus mauvais' and 'le pire' are correct, but 'le pire' is preferred.",
+            "Possessive adjective questions often feature a sentence where the owner's gender is ambiguous to trick you into choosing wrong.",
+            "BAGS adjectives are favourite exam topics. Learn: Beau/Joli, Âgé/Jeune/Nouveau/Vieux, Bon/Mauvais/Meilleur, Grand/Petit/Long.",
+            "Examiners place 'ce' vs 'cet' questions using masculine nouns — if the noun begins with a vowel, answer must be 'cet', not 'ce'.",
+          ]
+        },
+      ]
+    },
+    {
+      id: 1,
+      num: "Module 2",
+      name: "Les Verbes",
+      sub: "Verbs and Conjugation",
+      icon: "⚡",
+      units: [
+        {
+          id: "2-1",
+          name: "Les Verbes et Leurs Fonctions",
+          sub: "Verbs and Their Functions",
+          icon: "🔧",
+          topics: "Role of verbs · -ER/-RE/-IR/-OIR groups · Regular vs Irregular",
+          questions: [
+            { q: "A verb in French is a word that expresses:", opts: ["Only actions","Only states of being","Actions, states, or occurrences","Only descriptions"], ans: 2, exp: "Verbs express actions (parler), states (être), or occurrences (arriver)." },
+            { q: "French verbs are classified into how many main groups?", opts: ["2","3","4","5"], ans: 1, exp: "There are 3 main verb groups: -ER, -IR (including -OIR), and -RE." },
+            { q: "Which is the largest and most regular group of French verbs?", opts: ["-IR verbs","-RE verbs","-ER verbs","-OIR verbs"], ans: 2, exp: "-ER verbs (like parler, manger) make up about 90% of French verbs and are the most regular." },
+            { q: "'Être' (to be) is classified as:", opts: ["Regular -ER verb","Regular -IR verb","Irregular verb","Regular -RE verb"], ans: 2, exp: "'Être' is highly irregular and must be memorised entirely. It does not follow standard conjugation patterns." },
+            { q: "The infinitive of a French verb is recognisable by:", opts: ["Its subject pronoun","Its ending (-er, -ir, -re, -oir)","Its position in the sentence","The article before it"], ans: 1, exp: "The infinitive form ends in -er, -ir, -re, or -oir (e.g. parler, finir, prendre, voir)." },
+            { q: "Which of these is a regular -ER verb?", opts: ["avoir","aller","parler","être"], ans: 2, exp: "'Parler' is a regular -ER verb. 'Avoir', 'être', and 'aller' are all irregular." },
+            { q: "Which of these is a regular -IR verb?", opts: ["partir","venir","finir","sortir"], ans: 2, exp: "'Finir' (and choisir, grandir) follows the regular -IR pattern. Partir, venir, sortir are irregular." },
+            { q: "The stem of a regular French verb is found by:", opts: ["Adding -ons to the verb","Removing the infinitive ending (-er/-ir/-re)","Taking the first two letters","Using the 'je' form"], ans: 1, exp: "Remove the infinitive ending to get the stem. Parler → parl-; finir → fin-." },
+            { q: "'Avoir' (to have) belongs to which group?", opts: ["Regular -ER","Regular -IR","Regular -RE","Irregular"], ans: 3, exp: "'Avoir' is irregular. Its conjugation must be memorised." },
+            { q: "In a French sentence, the verb must agree with:", opts: ["The object","The subject","The nearest noun","The adjective"], ans: 1, exp: "French verbs conjugate to agree with their subject in person and number." },
+            { q: "Which verb is an example of a -OIR verb?", opts: ["manger","finir","vouloir","prendre"], ans: 2, exp: "'Vouloir' (to want) is a -OIR verb. Others: pouvoir, devoir, voir, savoir." },
+            { q: "The verb 'aller' (to go) is irregular because:", opts: ["It ends in -er but has irregular conjugation","It is a -RE verb","It follows -IR rules","It has no infinitive form"], ans: 0, exp: "'Aller' looks like a regular -ER verb but is completely irregular: je vais, tu vas, il va…" },
+            { q: "Which sentence correctly identifies the verb group of 'vendre' (to sell)?", opts: ["-ER group","-IR group","-RE group","-OIR group"], ans: 2, exp: "'Vendre' ends in -re, so it belongs to the -RE verb group." },
+            { q: "What is the role of a verb in a French sentence?", opts: ["It modifies a noun","It is the predicate — it tells what the subject does or is","It replaces a noun","It connects two clauses"], ans: 1, exp: "The verb is the core of the predicate, expressing the action or state of the subject." },
+            { q: "Which of these pairs are BOTH irregular verbs?", opts: ["parler / manger","finir / choisir","être / avoir","vendre / attendre"], ans: 2, exp: "'Être' and 'avoir' are the two most important irregular verbs in French." },
+            { q: "The verb group a French verb belongs to is determined by:", opts: ["The subject pronoun","The tense","Its infinitive ending","Its meaning"], ans: 2, exp: "Verb group = infinitive ending: -er (Group 1), -ir (Group 2), -re (Group 3)." },
+            { q: "Why is learning irregular verbs especially important in French?", opts: ["They are rarely used","They include the most common verbs: être, avoir, aller, faire","They follow the -ER pattern","They are only used in writing"], ans: 1, exp: "Irregular verbs like être, avoir, aller, faire are the most frequently used in French — mastering them is essential." },
+          ],
+          mistakes: [
+            "Treating 'aller' as a regular -ER verb and conjugating it as je aller → je alle. The correct form is 'je vais'.",
+            "Confusing the verb group of 'partir' (irregular -IR) with regular -IR verbs like 'finir'.",
+            "Forgetting to memorise 'être' and 'avoir' — students often try to derive them from patterns.",
+            "Believing -OIR verbs form a completely separate group — they are usually taught within the -IR group or as irregular verbs.",
+            "Removing the wrong portion to find the stem — e.g. removing only the last 2 letters of 'finir' giving 'fin' is correct, but doing the same for 'prendre' giving 'prend' is also correct — the rule must be applied carefully.",
+          ],
+          tricks: [
+            "Examiners test whether students know that 'aller' is irregular despite ending in -ER. Expect its conjugation in MCQs.",
+            "A common trick: mixing verb groups in a list and asking students to identify which does NOT belong.",
+            "Questions may show a conjugated verb and ask which group it belongs to — know that 'je fais' comes from 'faire' (-RE, irregular).",
+            "'Partir', 'sortir', 'dormir' look like -IR verbs but do NOT follow the regular -IR conjugation. Examiners test this.",
+            "Essay/short-answer exams may ask you to give all 6 conjugations of an irregular verb. Practise être and avoir thoroughly.",
+          ]
+        },
+        {
+          id: "2-2",
+          name: "Verbes -ER au Présent",
+          sub: "Conjugation of -ER Verbs",
+          icon: "✏️",
+          topics: "Regular -ER conjugation · aller, avoir, être · Present tense",
+          questions: [
+            { q: "The present tense ending for 'je' with regular -ER verbs is:", opts: ["-is","-e","-s","-ons"], ans: 1, exp: "Je parle, je mange, je chante — the 'je' ending for -ER verbs is '-e'." },
+            { q: "The present tense ending for 'nous' with regular -ER verbs is:", opts: ["-ons","-ez","-ent","-es"], ans: 0, exp: "Nous parlons, nous mangeons — the 'nous' ending is '-ons'." },
+            { q: "The present tense ending for 'ils/elles' with regular -ER verbs is:", opts: ["-ont","-ent","-ez","-es"], ans: 1, exp: "Ils/elles parlent — the third person plural ending for -ER verbs is '-ent' (silent)." },
+            { q: "Conjugate 'parler' (to speak) for 'tu':", opts: ["tu parles","tu parle","tu parlez","tu parlons"], ans: 0, exp: "The 'tu' ending for -ER verbs is '-es'. Tu parles." },
+            { q: "The conjugation of 'être' for 'je' is:", opts: ["je suis","je es","je êtes","je sommes"], ans: 0, exp: "'Être' is irregular. Je suis (I am)." },
+            { q: "The conjugation of 'être' for 'nous' is:", opts: ["nous êtes","nous sont","nous sommes","nous est"], ans: 2, exp: "Nous sommes = we are. Full conjugation: suis, es, est, sommes, êtes, sont." },
+            { q: "The conjugation of 'avoir' for 'tu' is:", opts: ["tu as","tu ai","tu avez","tu ont"], ans: 0, exp: "Tu as = you have. Full: j'ai, tu as, il a, nous avons, vous avez, ils ont." },
+            { q: "Conjugate 'manger' (to eat) for 'nous':", opts: ["nous mangons","nous mangeons","nous manges","nous mangez"], ans: 1, exp: "Verbs ending in '-ger' add an 'e' before '-ons' to preserve the soft 'g' sound: nous mangeons." },
+            { q: "Conjugate 'commencer' for 'nous':", opts: ["nous commençons","nous commenceons","nous commenceons","nous commençez"], ans: 0, exp: "Verbs ending in '-cer' change 'c' to 'ç' before '-ons': nous commençons." },
+            { q: "The conjugation of 'aller' for 'je' is:", opts: ["je alle","je allons","je vais","je allez"], ans: 2, exp: "'Aller' is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont." },
+            { q: "The conjugation of 'aller' for 'ils' is:", opts: ["ils allent","ils vont","ils allez","ils alla"], ans: 1, exp: "Ils vont = they go. Note the irregular stem 'v-' for 'aller'." },
+            { q: "Conjugate 'aimer' (to like/love) for 'vous':", opts: ["vous aimez","vous aimes","vous aimons","vous aiment"], ans: 0, exp: "The 'vous' ending for -ER verbs is '-ez'. Vous aimez." },
+            { q: "The conjugation of 'avoir' for 'nous' is:", opts: ["nous avons","nous ont","nous avez","nous as"], ans: 0, exp: "Nous avons = we have." },
+            { q: "Which is the correct conjugation of 'danser' (to dance) for 'elle'?", opts: ["elle danse","elle danses","elle dansez","elle dansons"], ans: 0, exp: "Third person singular (il/elle/on) of -ER verbs ends in '-e': elle danse." },
+            { q: "What makes '-ger' and '-cer' verbs special in the 'nous' form?", opts: ["They add an extra syllable","They change spelling to preserve pronunciation","They use être as auxiliary","They become irregular"], ans: 1, exp: "-ger adds 'e' and -cer adds 'ç' before '-ons' to preserve the original consonant sound." },
+            { q: "The conjugation of 'être' for 'vous' is:", opts: ["vous êtes","vous est","vous sommes","vous sont"], ans: 0, exp: "Vous êtes = you are (plural/formal)." },
+            { q: "The 'ils/elles' ending of regular -ER verbs is pronounced:", opts: ["'-ant'","Silently (the -ent is not pronounced)","'-on'","'-ay'"], ans: 1, exp: "The '-ent' ending in third person plural of -ER verbs is SILENT. This is a major pronunciation rule." },
+          ],
+          mistakes: [
+            "Pronouncing the '-ent' ending in 'ils parlent'. It is completely silent — a very common spoken error.",
+            "Forgetting to add '-e' in 'nous mangeons' — writing 'nous mangons' which changes the pronunciation to a hard 'g'.",
+            "Conjugating 'aller' as 'je alle' instead of 'je vais'.",
+            "Using 'tu parle' without the '-s' — the correct form is 'tu parles'.",
+            "Mixing up avoir/être conjugations — e.g. writing 'nous est' instead of 'nous sommes'.",
+          ],
+          tricks: [
+            "A silent '-ent' trap: examiners may ask which form sounds the same as 'il parle'. Answer: 'ils parlent' — both are pronounced identically.",
+            "Orthographic verbs (-ger/-cer) are a favourite exam topic. Always check if 'nous' form needs spelling change.",
+            "Examiners mix regular -ER conjugations with 'aller' in a fill-in-the-blank — watch for 'aller' to apply irregular forms.",
+            "'Avoir' present tense is critical for compound tenses later. Examiners test all 6 forms routinely.",
+            "A trick question: 'What is the 'nous' form of aller?' — Many answer 'nous vons' (applying irregular stem). Correct answer: 'nous allons' (returns to regular stem).",
+          ]
+        },
+        {
+          id: "2-3",
+          name: "Verbes -RE au Présent",
+          sub: "Conjugation of -RE Verbs",
+          icon: "📝",
+          topics: "Irregular -RE verbs · prendre, faire, mettre · Patterns",
+          questions: [
+            { q: "For regular -RE verbs, the 'je' ending in present tense is:", opts: ["-e","-s","-is","-ds"], ans: 1, exp: "Regular -RE verbs add '-s' for 'je'. E.g. je vends (I sell)." },
+            { q: "For regular -RE verbs, the 'il/elle' ending in present tense is:", opts: ["-s","-t","-d","no ending (silent d)"], ans: 3, exp: "The third person singular of -RE verbs has no extra ending — the stem ends in 'd' which is silent. E.g. il vend." },
+            { q: "The conjugation of 'prendre' (to take) for 'je' is:", opts: ["je prends","je prend","je prendes","je prendons"], ans: 0, exp: "'Prendre' is irregular. Je prends (note the silent 's')." },
+            { q: "The 'nous' form of 'prendre' is:", opts: ["nous prenons","nous prends","nous prendons","nous prenez"], ans: 0, exp: "Nous prenons — the stem 'pren-' is used for nous/vous/ils in prendre." },
+            { q: "Conjugate 'faire' (to do/make) for 'vous':", opts: ["vous faites","vous faisez","vous font","vous faitons"], ans: 0, exp: "'Faire' is irregular. Vous faites is the special 'vous' form (not 'vous faisez')." },
+            { q: "The conjugation of 'faire' for 'ils' is:", opts: ["ils faisent","ils font","ils faites","ils faisez"], ans: 1, exp: "Ils font = they do/make. 'Faire' is irregular throughout." },
+            { q: "Conjugate 'mettre' (to put) for 'je':", opts: ["je mets","je met","je mettes","je mettons"], ans: 0, exp: "Je mets — 'mettre' drops one 't' in singular forms." },
+            { q: "The 'ils' form of 'mettre' is:", opts: ["ils mets","ils mettent","ils mettes","ils mettez"], ans: 1, exp: "Ils mettent — the double 't' returns in the plural forms of 'mettre'." },
+            { q: "Which verb shares its conjugation pattern with 'prendre'?", opts: ["vendre","apprendre","mettre","faire"], ans: 1, exp: "'Apprendre' (to learn) follows the same pattern as 'prendre'. Also: comprendre, surprendre." },
+            { q: "The conjugation of 'faire' for 'je' is:", opts: ["je fais","je fait","je faison","je faise"], ans: 0, exp: "Je fais = I do/make." },
+            { q: "For regular -RE verbs (like vendre), the 'nous' ending is:", opts: ["-ons","-ez","-ent","-ons"], ans: 0, exp: "Nous vendons — '-ons' is the standard 'nous' ending across all verb groups." },
+            { q: "The conjugation of 'prendre' for 'ils' is:", opts: ["ils prenons","ils prend","ils prennent","ils prends"], ans: 2, exp: "Ils prennent — note the double 'n' in third person plural of prendre." },
+            { q: "What is unusual about the 'il' form of most -RE verbs?", opts: ["It adds '-t'","The stem ends in a silent 'd' with no extra ending","It adds '-s'","It removes the final vowel"], ans: 1, exp: "Il vend, il attend — no extra letter added, the 'd' is simply silent." },
+            { q: "Conjugate 'attendre' (to wait) for 'tu':", opts: ["tu attends","tu attend","tu attendez","tu attendons"], ans: 0, exp: "Tu attends — '-s' ending for 'tu' with -RE verbs." },
+            { q: "The conjugation of 'faire' for 'nous' is:", opts: ["nous faisez","nous faisons","nous font","nous faites"], ans: 1, exp: "Nous faisons = we do/make." },
+            { q: "Which of the following is a regular -RE verb?", opts: ["faire","prendre","vendre","mettre"], ans: 2, exp: "'Vendre' (to sell) follows the regular -RE conjugation pattern." },
+            { q: "The 'vous' form of 'prendre' is:", opts: ["vous prenez","vous prend","vous prennez","vous prenons"], ans: 0, exp: "Vous prenez — the stem 'pren-' is used for vous in prendre." },
+          ],
+          mistakes: [
+            "Adding '-t' to the 'il/elle' form of -RE verbs: writing 'il vendt' instead of 'il vend'.",
+            "Conjugating 'faire' as 'vous faisez' — the correct form is the irregular 'vous faites'.",
+            "Forgetting the double 'n' in 'ils prennent' — writing 'ils prenent'.",
+            "Applying regular -RE rules to 'prendre' and 'faire' which are both irregular.",
+            "Confusing 'mettre' (singular: un t) vs plural (double tt): je mets vs ils mettent.",
+          ],
+          tricks: [
+            "'Vous faites' is a classic exam trap. It's one of only a few irregular 'vous' forms in French (alongside 'vous êtes', 'vous dites').",
+            "Examiners test 'prendre' and its compounds (apprendre, comprendre) — they all follow the same pattern.",
+            "The double 'n' in 'ils prennent' is frequently tested — watch for it in conjugation tables.",
+            "A fill-in-the-blank may offer 'il vendt' as an option — know it's wrong, correct is 'il vend'.",
+            "Questions may ask for the verb group of 'faire' — it ends in '-re' but is fully irregular. Don't apply regular -RE rules.",
+          ]
+        },
+        {
+          id: "2-4",
+          name: "Verbes -IR / -OIR au Présent",
+          sub: "Conjugation of -IR and -OIR Verbs",
+          icon: "🔥",
+          topics: "finir, choisir, partir · vouloir, pouvoir, devoir, voir",
+          questions: [
+            { q: "The 'je' ending for regular -IR verbs (like finir) is:", opts: ["-e","-s","-is","-it"], ans: 2, exp: "Je finis — regular -IR verbs add '-is' for je/tu." },
+            { q: "The 'nous' ending for regular -IR verbs is:", opts: ["-issons","-isons","-irons","-isons"], ans: 0, exp: "Nous finissons — regular -IR verbs insert '-iss-' in plural forms." },
+            { q: "Conjugate 'choisir' (to choose) for 'ils':", opts: ["ils choisent","ils choisissent","ils choisiront","ils choisisons"], ans: 1, exp: "Ils choisissent — the '-iss-' infix is used in plural forms of regular -IR verbs." },
+            { q: "Does 'partir' (to leave) follow the regular -IR conjugation?", opts: ["Yes, it adds -iss- in plurals","No, it is irregular","Yes, exactly like finir","Yes, but only in singular"], ans: 1, exp: "'Partir' is irregular: je pars, tu pars, il part, nous partons — no '-iss-' infix." },
+            { q: "Conjugate 'vouloir' (to want) for 'je':", opts: ["je voulis","je veux","je veut","je voulons"], ans: 1, exp: "Je veux = I want. 'Vouloir' is a -OIR verb with irregular conjugation." },
+            { q: "The conjugation of 'pouvoir' for 'tu' is:", opts: ["tu pouvez","tu peux","tu peut","tu pouvons"], ans: 1, exp: "Tu peux = you can. 'Pouvoir' is irregular." },
+            { q: "The conjugation of 'devoir' (must/to have to) for 'il' is:", opts: ["il devez","il doit","il dois","il doivent"], ans: 1, exp: "Il doit = he must. Full: je dois, tu dois, il doit, nous devons, vous devez, ils doivent." },
+            { q: "The conjugation of 'voir' (to see) for 'nous' is:", opts: ["nous voitons","nous voyons","nous voions","nous vois"], ans: 1, exp: "Nous voyons = we see. Note the 'y' in nous/vous forms of 'voir'." },
+            { q: "Conjugate 'finir' (to finish) for 'tu':", opts: ["tu finis","tu finit","tu finissez","tu finisons"], ans: 0, exp: "Tu finis — '-is' ending for 'tu' in regular -IR verbs." },
+            { q: "The conjugation of 'vouloir' for 'nous' is:", opts: ["nous voulons","nous veulons","nous voulont","nous veulez"], ans: 0, exp: "Nous voulons = we want. The plural stem returns to 'voul-'." },
+            { q: "Which verb does NOT follow the regular -IR pattern?", opts: ["finir","choisir","grandir","sortir"], ans: 3, exp: "'Sortir' is irregular like 'partir'. It conjugates: je sors, tu sors, il sort, nous sortons." },
+            { q: "The conjugation of 'pouvoir' for 'ils' is:", opts: ["ils pouvez","ils peuvent","ils pouvoir","ils pouvons"], ans: 1, exp: "Ils peuvent = they can." },
+            { q: "What is special about regular -IR verbs in the plural?", opts: ["They add '-ons' directly","They insert '-iss-' before the ending","They drop the stem","They become irregular"], ans: 1, exp: "The '-iss-' infix is the key marker of regular -IR verbs in nous/vous/ils forms." },
+            { q: "Conjugate 'devoir' for 'nous':", opts: ["nous doivent","nous devons","nous doit","nous devez"], ans: 1, exp: "Nous devons = we must/have to." },
+            { q: "The conjugation of 'voir' for 'je' is:", opts: ["je vois","je voir","je voie","je voyons"], ans: 0, exp: "Je vois = I see." },
+            { q: "Conjugate 'partir' for 'nous':", opts: ["nous partissons","nous partons","nous partez","nous partent"], ans: 1, exp: "Nous partons — 'partir' is irregular, no '-iss-', stem changes to 'par-' in plural." },
+            { q: "The 'vous' form of 'vouloir' is:", opts: ["vous voulez","vous veulez","vous voulons","vous veulent"], ans: 0, exp: "Vous voulez = you want. The stem 'voul-' is used for vous." },
+          ],
+          mistakes: [
+            "Applying '-iss-' to irregular -IR verbs like 'partir' — writing 'nous partissons' instead of 'nous partons'.",
+            "Confusing 'je veux' and 'je veut' — the correct form is 'je veux' (not 'veut').",
+            "Forgetting the stem change in 'voir': nous voyons (not 'nous voions').",
+            "Writing 'ils voulent' instead of 'ils veulent' for the third person plural of vouloir.",
+            "Treating 'sortir' and 'dormir' as regular -IR verbs.",
+          ],
+          tricks: [
+            "Examiners test whether students apply '-iss-' to irregular -IR verbs. 'Partir → nous partissons' is the classic wrong answer trap.",
+            "'Pouvoir' and 'vouloir' share a similar pattern — examiners test their je/tu forms: both use 'x' endings (je peux, je veux).",
+            "A common short-answer trap: asking for all six forms of 'devoir'. Know: dois/dois/doit/devons/devez/doivent.",
+            "Questions on '-OIR' verbs often mix 'voir' (to see) with 'avoir' (to have). They are completely different — don't confuse them.",
+            "'Vouloir' in a polite context is replaced by 'vouloir bien' or 'voudrais' (conditional) — examiners may test politeness register.",
+          ]
+        },
+      ]
+    },
+    {
+      id: 2,
+      num: "Module 3",
+      name: "Les Éléments de Base",
+      sub: "Core Grammatical Elements",
+      icon: "🏗️",
+      units: [
+        {
+          id: "3-1",
+          name: "Verbes et Phrases",
+          sub: "Verbs and Phrases",
+          icon: "🔗",
+          topics: "Verb function · Verb + object · Infinitive constructions",
+          questions: [
+            { q: "In the construction 'Je veux manger', the second verb 'manger' is in:", opts: ["Present tense","Past tense","Infinitive","Imperative"], ans: 2, exp: "After modal verbs like vouloir, pouvoir, devoir, the following verb stays in the infinitive." },
+            { q: "A transitive verb is one that:", opts: ["Requires no object","Takes a direct object","Only describes states","Requires an auxiliary"], ans: 1, exp: "Transitive verbs take a direct object. E.g. Je lis un livre (I read a book)." },
+            { q: "An intransitive verb is one that:", opts: ["Needs a direct object","Can stand alone without an object","Always uses être","Is always irregular"], ans: 1, exp: "Intransitive verbs don't need an object. E.g. Il dort (He sleeps)." },
+            { q: "In 'Il commence à travailler', what role does 'à' play?", opts: ["Preposition linking verb to infinitive","Direct object marker","Definite article","Subject marker"], ans: 0, exp: "Some verbs (commencer, aider, apprendre) use 'à' before an infinitive." },
+            { q: "In 'Elle essaie de partir', what role does 'de' play?", opts: ["Partitive article","Preposition linking verb to infinitive","Negation particle","Indirect object"], ans: 1, exp: "Verbs like essayer, décider, refuser, oublier use 'de' before the infinitive." },
+            { q: "Which verb is followed directly by the infinitive (no preposition)?", opts: ["commencer","essayer","vouloir","décider"], ans: 2, exp: "Modal verbs (vouloir, pouvoir, devoir, aller) take the infinitive directly without a preposition." },
+            { q: "In the phrase 'Je vais étudier', what tense/construction is this?", opts: ["Present tense","Near future (futur proche)","Past tense","Conditional"], ans: 1, exp: "'Aller + infinitive' = near future. Je vais étudier = I am going to study." },
+            { q: "What is the direct object in 'Elle lit un roman'?", opts: ["Elle","lit","un roman","lis"], ans: 2, exp: "The direct object answers 'what?' — Elle lit quoi? → un roman." },
+            { q: "A verb phrase is:", opts: ["Only the main verb","The verb and all its complements","A group of nouns","Only irregular verbs"], ans: 1, exp: "A verb phrase includes the main verb and all its associated complements and modifiers." },
+            { q: "In 'Nous devons partir', what is the construction?", opts: ["Verb + reflexive","Modal verb + infinitive","Auxiliary + past participle","Verb + adverb"], ans: 1, exp: "Devoir (modal) + partir (infinitive) = We must leave." },
+            { q: "Which preposition follows 'apprendre' when followed by an infinitive?", opts: ["de","à","pour","en"], ans: 1, exp: "Apprendre à faire qch = to learn to do something. E.g. J'apprends à nager." },
+            { q: "Which preposition follows 'oublier' when followed by an infinitive?", opts: ["à","de","pour","sans"], ans: 1, exp: "Oublier de faire qch = to forget to do something. E.g. J'ai oublié de faire mes devoirs." },
+            { q: "The construction 'aller + infinitive' expresses:", opts: ["A completed past action","An immediate or near future action","A condition","A habitual action"], ans: 1, exp: "Aller + infinitive (futur proche) expresses something that is about to happen." },
+            { q: "In 'Il fait chaud', 'fait' is:", opts: ["A transitive verb with direct object","An impersonal expression","A reflexive verb","An irregular -IR verb"], ans: 1, exp: "'Il fait chaud/froid' are impersonal expressions. 'Il' here does not refer to a person." },
+            { q: "The verb 'avoir' is used in the expression:", opts: ["Il a faim","Il est faim","Elle est froid","Nous sommes chaud"], ans: 0, exp: "Expressions like avoir faim (to be hungry), avoir soif (to be thirsty) use 'avoir', not 'être'." },
+            { q: "In 'Je te demande de venir', what is the structure?", opts: ["Verb + indirect object + de + infinitive","Verb + direct object + à + infinitive","Reflexive + verb + infinitive","Modal + direct + infinitive"], ans: 0, exp: "Demander à qqn de faire qch = to ask someone to do something." },
+            { q: "Which sentence shows the correct use of futur proche?", opts: ["Je mange demain","Je vais manger demain","Je mangerai demain","J'ai mangé demain"], ans: 1, exp: "'Je vais manger' = I am going to eat — this is the near future construction (aller + infinitive)." },
+          ],
+          mistakes: [
+            "Using 'à' vs 'de' before an infinitive incorrectly — e.g. 'essayer à partir' instead of 'essayer de partir'.",
+            "Conjugating the second verb when it should remain as an infinitive — e.g. 'Je veux mange' instead of 'Je veux manger'.",
+            "Confusing 'avoir faim' (to be hungry) with 'être faim' — body feelings in French use 'avoir'.",
+            "Using impersonal 'il' expressions without recognising they're idiomatic — treating 'il fait chaud' as 'he makes hot'.",
+            "Forgetting that 'aller + infinitive' = near future, not a statement about location.",
+          ],
+          tricks: [
+            "Examiners test the list of verbs that take 'à' (commencer, apprendre, aider) vs 'de' (essayer, oublier, décider) before infinitives.",
+            "A classic trap: 'Qu'est-ce que tu vas faire?' — answer in near future using aller + infinitive.",
+            "'Avoir' expressions (avoir faim, soif, peur, froid, chaud, raison, tort) are commonly tested. Know all of them.",
+            "Questions may give 'Je veux manger' and ask what grammatical structure is used. Answer: modal verb + infinitive.",
+            "Impersonal constructions (il faut, il fait, il y a) are frequently tested in sentence completion questions.",
+          ]
+        },
+        {
+          id: "3-2",
+          name: "Les Adverbes",
+          sub: "Adverbs and Their Functions",
+          icon: "💡",
+          topics: "Types of adverbs · Position · bien, mal, vite, toujours, jamais",
+          questions: [
+            { q: "An adverb in French modifies:", opts: ["Only nouns","Verbs, adjectives, or other adverbs","Only adjectives","Only other adverbs"], ans: 1, exp: "Adverbs modify verbs (il parle vite), adjectives (très grand), or other adverbs (très bien)." },
+            { q: "What type of adverb is 'vite' (quickly)?", opts: ["Time","Manner","Place","Frequency"], ans: 1, exp: "'Vite' is an adverb of manner — it describes how something is done." },
+            { q: "What type of adverb is 'toujours' (always)?", opts: ["Manner","Place","Frequency","Quantity"], ans: 2, exp: "'Toujours' is an adverb of frequency — it tells how often." },
+            { q: "What type of adverb is 'ici' (here)?", opts: ["Time","Manner","Place","Quantity"], ans: 2, exp: "'Ici', 'là', 'partout' are adverbs of place." },
+            { q: "The adverb 'beaucoup' modifies which in 'Il mange beaucoup'?", opts: ["A noun","A verb","An adjective","Another adverb"], ans: 1, exp: "'Beaucoup' here modifies the verb 'mange' — it's a quantifier adverb." },
+            { q: "In a French sentence with a simple tense, where does the adverb usually go?", opts: ["Before the subject","Before the verb","After the verb","At the end of the sentence always"], ans: 2, exp: "With simple tenses, most adverbs follow the conjugated verb. E.g. Il parle bien." },
+            { q: "The opposite of 'toujours' (always) is:", opts: ["jamais","souvent","parfois","encore"], ans: 0, exp: "'Jamais' = never. It is the negative counterpart of 'toujours'." },
+            { q: "The adverb 'bien' means:", opts: ["good (adjective)","well (adverb)","very","much"], ans: 1, exp: "'Bien' = well (adverb). 'Bon' = good (adjective). They are not interchangeable." },
+            { q: "In 'Il chante très bien', 'très' modifies:", opts: ["chante (verb)","bien (adverb)","Il (subject)","the whole sentence"], ans: 1, exp: "'Très' is an intensifier modifying the adverb 'bien'. Très bien = very well." },
+            { q: "Where is 'jamais' placed in a negative sentence?", opts: ["Before 'ne'","After the verb as part of ne...jamais","Before the subject","At the end only"], ans: 1, exp: "'Jamais' is part of the ne...jamais construction: Il ne vient jamais." },
+            { q: "The adverb 'mal' means:", opts: ["bad (adjective)","badly/poorly (adverb)","worse","evil"], ans: 1, exp: "'Mal' = badly (adverb). 'Mauvais' = bad (adjective)." },
+            { q: "Which is an adverb of quantity?", opts: ["ici","souvent","beaucoup","vite"], ans: 2, exp: "Beaucoup, peu, trop, assez, très are adverbs of quantity." },
+            { q: "The adverb 'souvent' means:", opts: ["never","always","often","rarely"], ans: 2, exp: "'Souvent' = often. Others: rarement (rarely), parfois (sometimes)." },
+            { q: "What is the adverb of manner formed from the adjective 'lent' (slow)?", opts: ["lentement","lentement","lentêment","lents"], ans: 0, exp: "Most French adverbs of manner are formed by adding '-ment' to the feminine form of the adjective: lente → lentement." },
+            { q: "Which adverb means 'still / yet'?", opts: ["jamais","encore","déjà","toujours"], ans: 1, exp: "'Encore' = still/again/yet. 'Déjà' = already. 'Toujours' = always/still." },
+            { q: "In compound tenses, short common adverbs (bien, mal, déjà) are placed:", opts: ["After the past participle","Before the auxiliary","Between auxiliary and past participle","Before the subject"], ans: 2, exp: "In compound tenses: sujet + auxiliaire + adverbe + participe passé. E.g. Il a bien mangé." },
+            { q: "How is the adverb 'rapidement' (quickly) formed?", opts: ["From the masculine adjective + -ment","From the feminine adjective 'rapide' + -ment","It's irregular","From the noun 'rapidité'"], ans: 1, exp: "When the masculine adjective ends in a vowel (rapide), add '-ment' directly: rapidement." },
+          ],
+          mistakes: [
+            "Confusing 'bien' (adverb — well) with 'bon' (adjective — good). Writing 'Il est bien professeur' instead of 'Il est bon professeur'.",
+            "Placing the adverb before the verb in simple tenses — 'Il bien parle' instead of 'Il parle bien'.",
+            "Forgetting that in compound tenses, short adverbs go BETWEEN auxiliary and past participle.",
+            "Using 'jamais' without 'ne' — while informal speech drops 'ne', in written/exam French both parts are required.",
+            "Forming adverbs from the masculine form instead of the feminine — 'lentment' instead of 'lentement'.",
+          ],
+          tricks: [
+            "Examiners test 'bien' (adverb) vs 'bon' (adjective) in sentence context. Identify whether a verb or noun is being modified.",
+            "Adverb formation question: 'How do you form the adverb from lent?' — Know the rule: feminine form + -ment.",
+            "Frequency adverb ordering question: arrange toujours, souvent, parfois, rarement, jamais from most to least frequent.",
+            "'Encore' has multiple meanings (still, again, yet) — examiners test which meaning applies in context.",
+            "Position of adverbs in compound tenses is a key exam topic: 'Il a bien travaillé' not 'Il a travaillé bien'.",
+          ]
+        },
+        {
+          id: "3-3",
+          name: "Les Prépositions",
+          sub: "Prepositions",
+          icon: "📍",
+          topics: "Common prepositions · Prepositions with places · Contracted forms",
+          questions: [
+            { q: "What does the preposition 'à' primarily indicate?", opts: ["Origin / from","Location or direction / at, to, in","Manner","Time duration"], ans: 1, exp: "'À' indicates location (Je suis à Paris), direction (Je vais à Paris), or time (à 8 heures)." },
+            { q: "What does the preposition 'de' primarily indicate?", opts: ["Direction / to","Origin, possession, or 'from'","Inside of","Manner"], ans: 1, exp: "'De' indicates origin (Je viens de Lagos), possession (le livre de Marie), or is used after certain verbs." },
+            { q: "Which preposition is used to indicate being inside an enclosed space?", opts: ["sur","sous","dans","en"], ans: 2, exp: "'Dans' = inside/in. E.g. Le stylo est dans le sac." },
+            { q: "'Sur' means:", opts: ["Under","On / On top of","In front of","Behind"], ans: 1, exp: "'Sur' = on/on top of. E.g. Le livre est sur la table." },
+            { q: "'Sous' means:", opts: ["On","Above","Under/Beneath","In front of"], ans: 2, exp: "'Sous' = under. E.g. Le chat est sous la chaise." },
+            { q: "Which preposition means 'with'?", opts: ["pour","par","avec","chez"], ans: 2, exp: "'Avec' = with. E.g. Je viens avec toi (I'm coming with you)." },
+            { q: "'Chez' is used to mean:", opts: ["Inside a building","At someone's house/place","On top of","Without"], ans: 1, exp: "'Chez' = at/to someone's place. E.g. Je vais chez Marie (I'm going to Marie's)." },
+            { q: "Which preposition is used for feminine countries?", opts: ["au","en","à","dans"], ans: 1, exp: "'En' is used with feminine countries: en France, en Italie, en Allemagne." },
+            { q: "Which preposition is used for masculine countries?", opts: ["en","à","au","chez"], ans: 2, exp: "'Au' is used with masculine countries: au Canada, au Japon, au Nigéria." },
+            { q: "'Au' is a contraction of:", opts: ["à + la","de + le","à + le","en + le"], ans: 2, exp: "'Au' = à + le. It is used before masculine singular nouns. E.g. Je vais au marché." },
+            { q: "'Aux' is used with:", opts: ["Masculine singular nouns","Feminine singular nouns","All plural nouns","Feminine countries"], ans: 2, exp: "'Aux' = à + les. Used with plural nouns. E.g. Je parle aux étudiants." },
+            { q: "The preposition 'pour' means:", opts: ["By / through","For / in order to","Against","Without"], ans: 1, exp: "'Pour' = for / in order to. E.g. Je travaille pour réussir (I work in order to succeed)." },
+            { q: "The preposition 'par' means:", opts: ["For","By / through / per","With","Since"], ans: 1, exp: "'Par' = by/through/per. E.g. par avion (by plane), deux fois par semaine (twice a week)." },
+            { q: "Which is correct for 'I am going to Italy'?", opts: ["Je vais à Italie","Je vais en Italie","Je vais au Italie","Je vais dans Italie"], ans: 1, exp: "Italy (Italie) is feminine → use 'en'. Je vais en Italie." },
+            { q: "Which is correct for 'I am going to Japan'?", opts: ["Je vais en Japon","Je vais à Japon","Je vais au Japon","Je vais dans Japon"], ans: 2, exp: "Japan (Japon) is masculine → use 'au'. Je vais au Japon." },
+            { q: "'Depuis' means:", opts: ["After","Before","Since / for (ongoing duration)","During"], ans: 2, exp: "'Depuis' = since / for. E.g. J'habite ici depuis 5 ans (I've been living here for 5 years — ongoing)." },
+            { q: "Which preposition means 'in front of'?", opts: ["derrière","devant","entre","parmi"], ans: 1, exp: "'Devant' = in front of. 'Derrière' = behind. 'Entre' = between." },
+          ],
+          mistakes: [
+            "Using 'à' for feminine countries instead of 'en' — writing 'Je vais à France' instead of 'Je vais en France'.",
+            "Forgetting that masculine countries use 'au' — writing 'Je vais à Canada' instead of 'Je vais au Canada'.",
+            "Confusing 'dans' (inside) with 'en' (used for countries and some time expressions).",
+            "Using 'pour' and 'par' interchangeably — they have distinct meanings.",
+            "Translating 'since' directly as 'depuis' without noting it requires present tense (ongoing), not past tense.",
+          ],
+          tricks: [
+            "Country preposition rule is a favourite exam topic. Key: feminine country → en; masculine → au; plural → aux.",
+            "Examiners test 'depuis' + present tense (ongoing action). 'J'étudie depuis 2 heures' = I have been studying for 2 hours.",
+            "A sentence with 'par' vs 'pour' is a common trap: 'Je fais ça pour toi' (for you) vs 'Envoyé par moi' (sent by me).",
+            "'Chez' is specifically for people's places — watch for questions testing 'chez le médecin' (at the doctor's).",
+            "Spatial prepositions (sur, sous, dans, devant, derrière, entre) are tested with images or descriptions — draw/visualise them.",
+          ]
+        },
+        {
+          id: "3-4",
+          name: "Les Conjonctions",
+          sub: "Conjunctions and Their Functions",
+          icon: "🔀",
+          topics: "Coordinating · Subordinating · Joining clauses",
+          questions: [
+            { q: "A conjunction's primary role is to:", opts: ["Modify verbs","Connect words, phrases, or clauses","Replace nouns","Describe adjectives"], ans: 1, exp: "Conjunctions connect elements of equal or unequal rank within a sentence." },
+            { q: "Which is a coordinating conjunction meaning 'and'?", opts: ["mais","ou","et","car"], ans: 2, exp: "'Et' = and. It is one of the seven coordinating conjunctions (et, ou, mais, donc, car, ni, or)." },
+            { q: "The coordinating conjunction 'mais' means:", opts: ["and","but","or","because"], ans: 1, exp: "'Mais' = but. E.g. Je veux venir, mais je suis occupé." },
+            { q: "The coordinating conjunction 'donc' means:", opts: ["however","but","therefore / so","or"], ans: 2, exp: "'Donc' = therefore / so. E.g. Il est malade, donc il ne vient pas." },
+            { q: "The coordinating conjunction 'car' means:", opts: ["because (formal)","and","but","since"], ans: 0, exp: "'Car' = because (more formal than 'parce que'). Used to explain reason." },
+            { q: "The subordinating conjunction 'parce que' means:", opts: ["although","when","because","if"], ans: 2, exp: "'Parce que' = because. Introduces a subordinate clause explaining a reason." },
+            { q: "The subordinating conjunction 'quand' means:", opts: ["if","because","although","when"], ans: 3, exp: "'Quand' = when. E.g. Je te téléphone quand j'arrive." },
+            { q: "The conjunction 'si' introduces:", opts: ["A causal clause","A temporal clause","A conditional clause","A relative clause"], ans: 2, exp: "'Si' = if. It introduces conditional clauses. E.g. Si tu étudies, tu réussiras." },
+            { q: "The conjunction 'que' is used as:", opts: ["A coordinating conjunction","A subordinating conjunction introducing complement clauses","A preposition","A relative pronoun only"], ans: 1, exp: "'Que' is a subordinating conjunction in: Je pense que tu as raison (I think that you are right)." },
+            { q: "Which conjunction means 'although'?", opts: ["parce que","quand","bien que","si"], ans: 2, exp: "'Bien que' = although. E.g. Bien qu'il soit fatigué, il travaille." },
+            { q: "The coordinating conjunction 'ni' is used in:", opts: ["Positive sentences","Negative constructions (neither...nor)","Questions","Conditional sentences"], ans: 1, exp: "'Ni...ni' = neither...nor. E.g. Il ne mange ni viande ni poisson." },
+            { q: "The conjunction 'ou' means:", opts: ["where","but","or","and"], ans: 2, exp: "'Ou' (without accent) = or. Note: 'où' (with accent) = where. They are different words." },
+            { q: "The subordinating conjunction 'comme' can mean:", opts: ["Only 'like'","As / since / because","Only 'because'","Only 'when'"], ans: 1, exp: "'Comme' = as/since/because depending on context. E.g. Comme il pleut, je reste ici." },
+            { q: "In 'Je sais que tu viendras', 'que' introduces:", opts: ["A relative clause","A noun clause (complement clause)","A conditional clause","An adverbial clause"], ans: 1, exp: "'Que' after a verb of knowing/thinking/saying introduces a noun clause (complétive)." },
+            { q: "The mnemonic for the 7 coordinating conjunctions in French is:", opts: ["FANBOYS","MAIS OU EST DONC CAR NI OR","BUT FOR AND NOR","DE À EN DANS"], ans: 1, exp: "MAIS OU EST DONC CAR NI OR — the French version of the coordinating conjunction mnemonic." },
+            { q: "What type of conjunction is 'bien que' (although)?", opts: ["Coordinating","Subordinating (concessive)","Temporal","Causal"], ans: 1, exp: "'Bien que' is a subordinating concessive conjunction — it introduces a contrasting idea." },
+            { q: "Choose the correct sentence:", opts: ["Je veux venir, et je suis fatigué","Je veux venir, mais je suis fatigué","Je veux venir, donc je suis fatigué","Je veux venir, car je suis fatigué"], ans: 1, exp: "The contrast between wanting to come and being tired requires 'mais' (but)." },
+          ],
+          mistakes: [
+            "Confusing 'ou' (or) with 'où' (where) — they look the same but the accent changes the meaning entirely.",
+            "Using 'car' and 'parce que' interchangeably — both mean 'because' but 'car' is more formal and cannot start a sentence.",
+            "Forgetting that 'bien que' requires the subjunctive mood (not tested at 100 level but good to know).",
+            "Treating 'donc' as always meaning 'so/therefore' — it can also mean 'then' in certain contexts.",
+            "Using coordinating conjunctions to join clauses of unequal grammatical rank — they connect equal elements.",
+          ],
+          tricks: [
+            "The most tested coordinating conjunctions are: et, ou, mais, donc, car. Know all 7 in the MAIS OU EST DONC CAR NI OR mnemonic.",
+            "A common trap: asking students to distinguish 'ou' (or) from 'où' (where) in a fill-in-the-blank.",
+            "Examiners test 'si' as a conditional conjunction: 'Si tu travailles, tu réussiras'. Know this structure.",
+            "The difference between 'car' and 'parce que' is tested: 'Car' is more formal, cannot start a sentence.",
+            "Questions may ask you to join two simple sentences using an appropriate conjunction — analyse the logical relationship first.",
+          ]
+        },
+      ]
+    },
+    {
+      id: 3,
+      num: "Module 4",
+      name: "Le Vocabulaire",
+      sub: "Vocabulary Development",
+      icon: "📚",
+      units: [
+        {
+          id: "4-1",
+          name: "Les Interjections",
+          sub: "Interjections",
+          icon: "💬",
+          topics: "Common French exclamations · Usage in spoken French",
+          questions: [
+            { q: "An interjection is:", opts: ["A verb expressing a state","An exclamatory word or phrase expressing emotion","A conjunction joining clauses","A pronoun replacing a noun"], ans: 1, exp: "Interjections express sudden emotions or reactions. They are grammatically independent." },
+            { q: "What does 'Zut!' express?", opts: ["Joy","Surprise or admiration","Mild frustration / darn!","Greeting"], ans: 2, exp: "'Zut!' = darn!/shoot! — expresses mild frustration." },
+            { q: "What does 'Bravo!' express?", opts: ["Frustration","Admiration or approval","Sadness","Greeting"], ans: 1, exp: "'Bravo!' expresses congratulations, admiration, or approval." },
+            { q: "The interjection 'Aïe!' expresses:", opts: ["Joy","Pain or discomfort (ouch!)","Surprise","Boredom"], ans: 1, exp: "'Aïe!' = ouch! — used when experiencing pain." },
+            { q: "What does 'Tiens!' express?", opts: ["Goodbye","Well! / Hey! (surprise or drawing attention)","Pain","Agreement"], ans: 1, exp: "'Tiens!' = well! / look! — expresses surprise or is used to draw attention." },
+            { q: "The expression 'Allons-y!' means:", opts: ["Let's stop","Let's go! / Here we go!","Good luck","Well done"], ans: 1, exp: "'Allons-y!' = Let's go! — a common French exclamation." },
+            { q: "What does 'Hélas!' express?", opts: ["Joy","Alas! / Unfortunately (regret or sadness)","Anger","Encouragement"], ans: 1, exp: "'Hélas!' = alas! — expresses regret or sadness." },
+            { q: "'Chut!' is used to:", opts: ["Express pain","Celebrate","Ask for silence (Shh!)","Express surprise"], ans: 2, exp: "'Chut!' = Shh! / Be quiet! — used to ask for silence." },
+            { q: "What is the French expression for 'Oh dear!' or 'Oh my!'?", opts: ["Zut!","Mon Dieu!","Bravo!","Allons-y!"], ans: 1, exp: "'Mon Dieu!' = Oh my God! / Oh dear! — expresses shock or distress." },
+            { q: "Interjections in a sentence are typically followed by:", opts: ["A comma","An exclamation mark (!)","A question mark","A colon"], ans: 1, exp: "Interjections are typically followed by an exclamation mark." },
+            { q: "'Bof!' in French expresses:", opts: ["Strong agreement","Indifference / meh","Pain","Excitement"], ans: 1, exp: "'Bof!' = so-so / whatever / meh — expresses indifference or lack of enthusiasm." },
+            { q: "The interjection 'Courage!' means:", opts: ["Be careful!","Cheer up! / Keep going!","Goodbye!","Come in!"], ans: 1, exp: "'Courage!' = Keep it up! / Hang in there! — used to encourage someone." },
+            { q: "What does 'Tant pis!' mean?", opts: ["Too good","Too bad! / Never mind!","That's great!","Right away!"], ans: 1, exp: "'Tant pis!' = Too bad! / Never mind! — expresses resignation." },
+            { q: "'Tant mieux!' means:", opts: ["Too bad","So much the worse","All the better! / Good!","Not at all"], ans: 2, exp: "'Tant mieux!' = All the better! / So much the better! — expresses satisfaction at good news." },
+            { q: "What does 'Allez!' mean in a context of encouragement?", opts: ["Stop!","Come on! / Go! (encouragement)","Sit down!","Be quiet!"], ans: 1, exp: "'Allez!' = Come on! / Go! — used to encourage or urge someone on." },
+            { q: "The interjection 'Voilà!' means:", opts: ["Look here / There you go / That's it","Goodbye","Please","Thank you"], ans: 0, exp: "'Voilà!' = there you go / that's it / here it is — used when presenting something or concluding." },
+            { q: "Are interjections grammatically connected to the rest of the sentence?", opts: ["Yes, they must agree in gender","No, they are grammatically independent","Yes, they follow the subject","Yes, they require a specific verb form"], ans: 1, exp: "Interjections are grammatically independent — they do not connect syntactically to the sentence." },
+          ],
+          mistakes: [
+            "Confusing 'Tant pis!' (too bad) with 'Tant mieux!' (all the better) — students mix up these two expressions.",
+            "Forgetting that interjections are grammatically independent — they cannot function as subjects or objects.",
+            "Mispronouncing 'Aïe!' — it's pronounced like 'eye', not 'ay'.",
+            "Treating 'Voilà' only as a formal word and not recognising it as an interjection used in everyday speech.",
+            "Writing interjections with a period instead of an exclamation mark.",
+          ],
+          tricks: [
+            "Examiners may give the meaning and ask for the interjection — know: regret=hélas, pain=aïe, surprise=tiens, silence=chut.",
+            "A common question: 'What is the opposite of Tant pis?' — Answer: Tant mieux.",
+            "Multiple choice questions may test emotional context: 'You hurt yourself. Which interjection do you use?' → Aïe!",
+            "'Bof' is informal and unlikely to appear in formal written exams — but it may appear in comprehension passages.",
+            "Know that 'Voilà' and 'Voici' are different: 'Voici' = here is (near), 'Voilà' = there is (further or presenting).",
+          ]
+        },
+        {
+          id: "4-2",
+          name: "Vocabulaire I",
+          sub: "Vocabulary Development I",
+          icon: "🗣️",
+          topics: "Greetings · Numbers 1–100 · Days · Months · Colours · Family",
+          questions: [
+            { q: "How do you say 'Good morning / Hello' in French?", opts: ["Bonsoir","Bonjour","Au revoir","Bonne nuit"], ans: 1, exp: "'Bonjour' = Good morning / Hello (used during the day)." },
+            { q: "How do you say 'Good evening' in French?", opts: ["Bonjour","Bonne nuit","Bonsoir","Salut"], ans: 2, exp: "'Bonsoir' = Good evening (used from late afternoon/evening)." },
+            { q: "What does 'Comment vous appelez-vous?' mean?", opts: ["How are you?","What is your name? (formal)","Where are you from?","How old are you?"], ans: 1, exp: "'Comment vous appelez-vous?' = What is your name? (formal/polite)." },
+            { q: "The informal way to ask 'What is your name?' is:", opts: ["Comment vous appelez-vous?","Comment t'appelles-tu?","Quel est votre nom?","Qui êtes-vous?"], ans: 1, exp: "'Comment t'appelles-tu?' is the informal equivalent of 'Comment vous appelez-vous?'" },
+            { q: "What is the French word for the number 70?", opts: ["septante","soixante-dix","soixante-deux","quatre-vingt"], ans: 1, exp: "In standard French (France), 70 = soixante-dix (60+10). Note: Belgium/Switzerland use 'septante'." },
+            { q: "What is 'quatre-vingts' in numerals?", opts: ["40","60","80","90"], ans: 2, exp: "'Quatre-vingts' = 4×20 = 80. Note: when followed by another number, the 's' is dropped: quatre-vingt-un." },
+            { q: "What is 'quatre-vingt-dix' in numerals?", opts: ["79","89","90","91"], ans: 2, exp: "'Quatre-vingt-dix' = 80+10 = 90." },
+            { q: "What is Monday in French?", opts: ["Mardi","Lundi","Dimanche","Mercredi"], ans: 1, exp: "'Lundi' = Monday. The French week starts on Monday." },
+            { q: "What is Sunday in French?", opts: ["Samedi","Vendredi","Lundi","Dimanche"], ans: 3, exp: "'Dimanche' = Sunday." },
+            { q: "What is the French word for the colour 'red'?", opts: ["bleu","rouge","vert","jaune"], ans: 1, exp: "'Rouge' = red." },
+            { q: "What is the French word for 'mother'?", opts: ["père","frère","mère","sœur"], ans: 2, exp: "'Mère' = mother. 'Père' = father. 'Frère' = brother. 'Sœur' = sister." },
+            { q: "The months of the year in French are:", opts: ["Capitalised (Janvier, Février…)","Lowercase (janvier, février…)","Abbreviated only","Written with accents only"], ans: 1, exp: "Unlike English, French months are NOT capitalised in regular writing: janvier, février, mars…" },
+            { q: "What is the French word for 'yellow'?", opts: ["noir","blanc","jaune","gris"], ans: 2, exp: "'Jaune' = yellow." },
+            { q: "How do you say 'Goodbye' in French?", opts: ["Bonjour","À bientôt","Au revoir","Bonsoir"], ans: 2, exp: "'Au revoir' = goodbye. 'À bientôt' = see you soon." },
+            { q: "What is the French word for 'grandmother'?", opts: ["tante","grand-mère","cousine","belle-mère"], ans: 1, exp: "'Grand-mère' = grandmother. 'Grand-père' = grandfather." },
+            { q: "What number is 'soixante'?", opts: ["50","60","70","40"], ans: 1, exp: "'Soixante' = 60." },
+            { q: "What does 'Enchanté(e)' mean?", opts: ["Goodbye","Nice to meet you / Pleased to meet you","Thank you","How are you?"], ans: 1, exp: "'Enchanté(e)' = Pleased to meet you — said when being introduced to someone." },
+          ],
+          mistakes: [
+            "Capitalising French months (writing 'Janvier' instead of 'janvier') — days and months are NOT capitalised in French.",
+            "Confusing 'soixante-dix' (70) and 'quatre-vingts' (80) — the French number system is unique from 70 onwards.",
+            "Writing 'quatre-vingts-un' (with the 's') instead of 'quatre-vingt-un' — the 's' drops before another number.",
+            "Using 'Bonjour' in the evening — the correct greeting from evening is 'Bonsoir'.",
+            "Forgetting the feminine form 'Enchantée' (with double e) when a female speaker uses it.",
+          ],
+          tricks: [
+            "Numbers 70–99 are a major exam topic. Know: 70=soixante-dix, 80=quatre-vingts, 90=quatre-vingt-dix.",
+            "Examiners test 'quatre-vingts' vs 'quatre-vingt' — the 's' disappears when another number follows: 81 = quatre-vingt-un.",
+            "Days of the week order question: Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche.",
+            "Months are tested in order — a classic MCQ gives months out of order and asks which comes after which.",
+            "Greetings register question: formal vs informal — 'Comment vous appelez-vous?' (formal) vs 'Comment t'appelles-tu?' (informal).",
+          ]
+        },
+        {
+          id: "4-3",
+          name: "Vocabulaire II",
+          sub: "Vocabulary Development II",
+          icon: "🛒",
+          topics: "Food · Body parts · Clothes & shopping · Everyday expressions",
+          questions: [
+            { q: "What is the French word for 'bread'?", opts: ["le beurre","le lait","le pain","le fromage"], ans: 2, exp: "'Le pain' = bread." },
+            { q: "What is the French word for 'water'?", opts: ["le jus","l'eau","le lait","le vin"], ans: 1, exp: "'L'eau' = water (feminine noun)." },
+            { q: "What is 'la tête' in English?", opts: ["hand","foot","head","eye"], ans: 2, exp: "'La tête' = the head." },
+            { q: "What is 'la main' in English?", opts: ["foot","hand","arm","leg"], ans: 1, exp: "'La main' = the hand." },
+            { q: "How do you say 'I have a headache' in French?", opts: ["J'ai mal au pied","J'ai mal à la tête","J'ai mal au dos","J'ai mal aux yeux"], ans: 1, exp: "'J'ai mal à la tête' = I have a headache (literally: I have pain at the head)." },
+            { q: "What is the French word for 'dress'?", opts: ["le pantalon","la jupe","la robe","le manteau"], ans: 2, exp: "'La robe' = dress." },
+            { q: "What is the French word for 'shoes'?", opts: ["les chaussettes","les chaussures","le chapeau","la ceinture"], ans: 1, exp: "'Les chaussures' = shoes. 'Les chaussettes' = socks." },
+            { q: "'Combien ça coûte?' means:", opts: ["Where is it?","What colour is it?","How much does it cost?","What size is it?"], ans: 2, exp: "'Combien ça coûte?' = How much does it cost? — essential shopping expression." },
+            { q: "What is 'le ventre' in English?", opts: ["chest","back","stomach/belly","knee"], ans: 2, exp: "'Le ventre' = stomach/belly." },
+            { q: "How do you say 'I am hungry' in French?", opts: ["Je suis faim","J'ai faim","Je mange faim","Je suis affamé faim"], ans: 1, exp: "'J'ai faim' = I am hungry. Remember: avoir faim, not être faim." },
+            { q: "What is 'le bœuf'?", opts: ["chicken","pork","beef","lamb"], ans: 2, exp: "'Le bœuf' = beef/ox." },
+            { q: "What does 'Je voudrais essayer cette robe' mean?", opts: ["I want to buy this dress","I would like to try on this dress","I am wearing a dress","This dress is expensive"], ans: 1, exp: "'Je voudrais essayer' = I would like to try on — polite shopping expression." },
+            { q: "What is the French word for 'jacket'?", opts: ["la robe","la veste","le short","le chapeau"], ans: 1, exp: "'La veste' = jacket." },
+            { q: "The expression 'Ça ne fait rien' means:", opts: ["That's expensive","It doesn't matter / Never mind","That fits me","What is this?"], ans: 1, exp: "'Ça ne fait rien' = It doesn't matter / Never mind." },
+            { q: "What is 'les légumes'?", opts: ["fruits","meats","vegetables","drinks"], ans: 2, exp: "'Les légumes' = vegetables. 'Les fruits' = fruits." },
+            { q: "What is 'le genou' in English?", opts: ["elbow","shoulder","knee","ankle"], ans: 2, exp: "'Le genou' = knee. Plural: les genoux." },
+            { q: "How do you say 'I am thirsty' in French?", opts: ["J'ai soif","Je suis soif","J'ai chaud","Je bois soif"], ans: 0, exp: "'J'ai soif' = I am thirsty. Again: avoir soif, not être soif." },
+          ],
+          mistakes: [
+            "Using 'être' for physical sensations instead of 'avoir' — writing 'Je suis faim' instead of 'J'ai faim'.",
+            "Confusing 'les chaussures' (shoes) with 'les chaussettes' (socks) — they look similar.",
+            "Saying 'la pain' instead of 'le pain' — 'pain' is masculine.",
+            "Forgetting that 'J'ai mal à la tête' uses 'à + article' — students often write 'J'ai mal tête' omitting the preposition.",
+            "Confusing 'le bœuf' (beef) with 'le poulet' (chicken) in vocabulary tests.",
+          ],
+          tricks: [
+            "Body part expressions always use 'avoir mal à + definite article + body part'. Know all major body parts.",
+            "Shopping dialogues are tested in oral and written exams — practise: Combien ça coûte? / Je voudrais... / Avez-vous...?",
+            "Avoir expressions (faim, soif, chaud, froid, peur, raison, tort) are tested as a group. Know all of them.",
+            "Examiners may give an English phrase like 'I have a stomachache' and ask for the French equivalent: J'ai mal au ventre.",
+            "Food vocabulary is often tested with articles — know which foods are masculine vs feminine (le pain, le fromage, la viande, l'eau).",
+          ]
+        },
+        {
+          id: "4-4",
+          name: "Emploi du Dictionnaire",
+          sub: "Use of the Dictionary",
+          icon: "📖",
+          topics: "French-English dictionary · Grammatical labels · Building vocabulary",
+          questions: [
+            { q: "In a French dictionary, 'n.m.' stands for:", opts: ["nom masculin (masculine noun)","nom moderne","non modifié","numéro masculin"], ans: 0, exp: "'n.m.' = nom masculin = masculine noun." },
+            { q: "In a French dictionary, 'n.f.' stands for:", opts: ["nom français","nom féminin (feminine noun)","nom formel","numéro féminin"], ans: 1, exp: "'n.f.' = nom féminin = feminine noun." },
+            { q: "The label 'v.tr.' in a dictionary means:", opts: ["verbe transitif (transitive verb)","verbe très régulier","verbe terminé","verb tense regular"], ans: 0, exp: "'v.tr.' = verbe transitif — a verb that takes a direct object." },
+            { q: "The label 'v.intr.' means:", opts: ["verbe intransitif (intransitive verb)","verbe international","verbe infinitif","verb irregular"], ans: 0, exp: "'v.intr.' = verbe intransitif — a verb that does not take a direct object." },
+            { q: "The label 'adj.' in a dictionary entry means:", opts: ["adverbe","adjectif (adjective)","article défini","autre genre"], ans: 1, exp: "'adj.' = adjectif = adjective." },
+            { q: "The label 'adv.' stands for:", opts: ["adjective","adverbe (adverb)","article","auxiliaire verb"], ans: 1, exp: "'adv.' = adverbe = adverb." },
+            { q: "When you look up a verb in a French dictionary, it is listed in its:", opts: ["Conjugated form","Infinitive form","Past participle form","Imperative form"], ans: 1, exp: "All verbs are listed in their infinitive form in a French dictionary." },
+            { q: "Why might a dictionary entry have multiple definitions?", opts: ["The word is misspelled","The word has multiple meanings depending on context","Dictionary error","The language has no grammar rules"], ans: 1, exp: "Many words are polysemous — they have multiple meanings. Context determines the correct meaning." },
+            { q: "The label 'prép.' in a dictionary means:", opts: ["prénom","préposition (preposition)","prétérit","présent"], ans: 1, exp: "'prép.' = préposition = preposition." },
+            { q: "The label 'conj.' stands for:", opts: ["conjugaison","conjonction (conjunction)","conditionnel","conseillé"], ans: 1, exp: "'conj.' = conjonction = conjunction." },
+            { q: "If a dictionary entry shows 'fam.' before a definition, it means:", opts: ["Formal usage","Familiar / informal usage","Family-related meaning","False cognate"], ans: 1, exp: "'fam.' = familier = informal/colloquial usage. Opposite of formal register." },
+            { q: "In a French dictionary, words are listed in:", opts: ["Order of frequency","Alphabetical order","Order of difficulty","Grammatical order"], ans: 1, exp: "Dictionaries are organised in alphabetical order." },
+            { q: "To find the gender of a noun in a dictionary, you look for:", opts: ["The length of the definition","The label n.m. or n.f.","The number of syllables","The origin of the word"], ans: 1, exp: "Gender is marked by n.m. (masculine) or n.f. (feminine) next to the noun entry." },
+            { q: "The abbreviation 'pl.' in a dictionary entry indicates:", opts: ["Place","Plural form","Polite form","Past tense"], ans: 1, exp: "'pl.' = pluriel = plural. It indicates either an irregular plural or a word used only in the plural." },
+            { q: "The label 'v.pron.' means:", opts: ["verb pronoun","verbe pronominal (reflexive/pronominal verb)","verb proper","verb present"], ans: 1, exp: "'v.pron.' = verbe pronominal — a reflexive verb that includes a reflexive pronoun." },
+            { q: "Why is the dictionary an important vocabulary building tool?", opts: ["It replaces the need to study grammar","It provides meaning, gender, usage, and example sentences","It shows pronunciation only","It contains all French literature"], ans: 1, exp: "A good dictionary provides definition, gender, register, example sentences, and grammatical information." },
+            { q: "The label 'fig.' in a dictionary entry means:", opts: ["Figurative meaning (non-literal)","Figure of speech only","Feminine gender","Formal register"], ans: 0, exp: "'fig.' = sens figuré = figurative meaning — the non-literal, metaphorical use of a word." },
+          ],
+          mistakes: [
+            "Looking up a conjugated verb form instead of the infinitive — e.g. searching 'vont' instead of 'aller'.",
+            "Ignoring grammatical labels and choosing the first definition without checking the part of speech.",
+            "Not checking the register label — using a 'fam.' (informal) word in a formal essay.",
+            "Confusing 'n.m.' and 'n.f.' — misreading a word's gender from the dictionary.",
+            "Taking the first meaning of a polysemous word without reading context clues.",
+          ],
+          tricks: [
+            "Exam questions may give a dictionary entry and ask what part of speech the word is — read the label carefully.",
+            "A typical question: 'You want to find the verb aller in a dictionary. Which form do you look up?' — Answer: infinitive (aller).",
+            "Examiners may give 'n.m.' and ask what it means. Know all standard dictionary abbreviations.",
+            "Questions on register: if a word is labelled 'fam.', it should not be used in formal writing — examiners test this.",
+            "Dictionary exercise questions may show a full entry and ask about gender, meaning, or word class — read every part of the entry.",
+          ]
+        },
+      ]
+    },
+    {
+      id: 4,
+      num: "Module 5",
+      name: "La Structure des Phrases",
+      sub: "Sentence Structure",
+      icon: "🏛️",
+      units: [
+        {
+          id: "5-1",
+          name: "Structure des Phrases",
+          sub: "Sentence Structure in French",
+          icon: "⚖️",
+          topics: "SVO pattern · Affirmative · Negative sentences: ne...pas etc.",
+          questions: [
+            { q: "The basic French sentence pattern is:", opts: ["Object + Verb + Subject","Verb + Subject + Object","Subject + Verb + Object (SVO)","Object + Subject + Verb"], ans: 2, exp: "Like English, French uses Subject + Verb + Object (SVO) as the default word order." },
+            { q: "How do you make a verb negative in French?", opts: ["Add 'non' before the verb","Wrap the verb with ne...pas","Add 'pas' at the end","Replace the verb with 'ne'"], ans: 1, exp: "French negation uses ne...pas: ne before the verb, pas after. E.g. Je ne parle pas." },
+            { q: "In the negative 'Je ne vais jamais', what does 'jamais' add?", opts: ["Frequency (always)","Negation meaning 'never'","Past tense meaning","Possibility"], ans: 1, exp: "Ne...jamais = never. The full pattern: Je ne vais jamais là-bas (I never go there)." },
+            { q: "The negation 'ne...rien' means:", opts: ["never","nothing","no more","neither...nor"], ans: 1, exp: "Ne...rien = nothing. E.g. Je ne vois rien (I see nothing)." },
+            { q: "The negation 'ne...plus' means:", opts: ["not yet","not even","no more / no longer","never"], ans: 2, exp: "Ne...plus = no more / no longer. E.g. Je ne fume plus (I no longer smoke)." },
+            { q: "In spoken informal French, which part of the negation is often dropped?", opts: ["pas","ne","jamais","rien"], ans: 1, exp: "In casual spoken French, 'ne' is often dropped: Je sais pas (instead of Je ne sais pas)." },
+            { q: "In the sentence 'Elle ne mange pas de viande', why is 'de' used instead of 'la viande'?", opts: ["Because viande is plural","After negation, partitive becomes 'de/d''","Because elle is feminine","Because manger is intransitive"], ans: 1, exp: "After negation, indefinite and partitive articles change to 'de'. Elle mange de la viande → Elle ne mange pas de viande." },
+            { q: "Which sentence is correctly negated?", opts: ["Je parle no français","Je ne parle pas français","Je ne français parle pas","Pas je parle français"], ans: 1, exp: "'Je ne parle pas français' follows the correct ne...pas placement." },
+            { q: "The negation 'ne...pas encore' means:", opts: ["no more","not yet","never","nothing"], ans: 1, exp: "Ne...pas encore = not yet. E.g. Il n'est pas encore arrivé (He hasn't arrived yet)." },
+            { q: "In affirmative sentences, the object follows:", opts: ["The subject","The verb","The article","The adjective"], ans: 1, exp: "In SVO order, the direct object follows the verb: Je lis un livre (I read a book)." },
+            { q: "Which is the correct affirmative sentence structure?", opts: ["Mange il du pain?","Il mange du pain.","Du pain mange il.","Mange du pain il."], ans: 1, exp: "Il mange du pain — Subject (Il) + Verb (mange) + Object (du pain)." },
+            { q: "'Ne...ni...ni' means:", opts: ["not yet...not even","neither...nor","not much...not little","no more...no less"], ans: 1, exp: "Ne...ni...ni = neither...nor. E.g. Il ne mange ni viande ni poisson." },
+            { q: "In compound tenses, where does 'pas' go in a negative?", opts: ["After the past participle","Between the auxiliary and past participle","Before the auxiliary","At the end of the sentence"], ans: 1, exp: "In compound tenses: ne + auxiliary + pas + past participle. E.g. Je n'ai pas mangé." },
+            { q: "The sentence 'Je n'ai rien vu' uses which negation?", opts: ["ne...pas","ne...rien","ne...jamais","ne...plus"], ans: 1, exp: "'Rien' (nothing) functions as the direct object in 'Je n'ai rien vu' (I saw nothing)." },
+            { q: "Which sentence shows correct use of ne...plus?", opts: ["Il ne mange plus pas","Il ne mange plus","Il pas mange plus","Il ne plus mange"], ans: 1, exp: "'Il ne mange plus' = He no longer eats. Correct placement: ne before verb, plus after." },
+            { q: "What happens to 'ne' before a vowel?", opts: ["It stays as 'ne'","It becomes 'n'' (elision)","It is dropped","It becomes 'ni'"], ans: 1, exp: "'Ne' elides to 'n'' before a vowel: Il n'arrive pas (not 'ne arrive')." },
+            { q: "Identify the subject in: 'Les étudiants étudient le français'", opts: ["étudient","le français","Les étudiants","français"], ans: 2, exp: "'Les étudiants' = the subject. It performs the action." },
+          ],
+          mistakes: [
+            "Placing 'pas' before the verb: 'Je pas mange' instead of 'Je ne mange pas'.",
+            "Forgetting to change the article after negation: 'Je ne mange pas la viande' should be '...pas de viande'.",
+            "Forgetting elision: writing 'Il ne arrive pas' instead of 'Il n'arrive pas'.",
+            "In compound tenses, placing 'pas' after the participle: 'Je n'ai mangé pas' instead of 'Je n'ai pas mangé'.",
+            "Using double negation in French as in some dialects: 'Je ne sais pas rien' — French doesn't use double negatives.",
+          ],
+          tricks: [
+            "The article change after negation (de/d') is always tested. Memorise: de + vowel = d'.",
+            "Examiners test negation in compound tenses — the ne...pas wraps around the auxiliary, not the participle.",
+            "A common MCQ: choose the correct negative. Know all forms: ne...pas, jamais, rien, plus, pas encore, ni...ni.",
+            "Questions may test informal speech: 'Which part of ne...pas is dropped in spoken French?' — Answer: 'ne'.",
+            "Identify the subject in complex sentences — examiners invert or embed subjects to confuse students.",
+          ]
+        },
+        {
+          id: "5-2",
+          name: "Les Phrases Simples",
+          sub: "Simple Sentences",
+          icon: "💭",
+          topics: "Declarative sentences · Question formation · Question words",
+          questions: [
+            { q: "A simple sentence contains:", opts: ["Two independent clauses","One subject and one predicate","A main clause and a subordinate clause","Multiple verbs"], ans: 1, exp: "A simple sentence has one subject and one predicate (verb + complements)." },
+            { q: "Which method of question formation uses rising intonation in spoken French?", opts: ["Inversion","Est-ce que...?","Affirmative sentence with rising tone","Question word + inversion"], ans: 2, exp: "Saying a declarative sentence with a rising intonation at the end is the simplest, most informal way to form a question in French." },
+            { q: "The question formation 'Est-ce que...?' is:", opts: ["Formal/literary only","Common in both spoken and written French","Only used in negative questions","Only used with question words"], ans: 1, exp: "'Est-ce que' is widely used in both spoken and formal French as an easy way to form questions." },
+            { q: "In inversion questions, which form is used for 'je' and 'chanter'?", opts: ["je chante-t-il","chanté-je","chante-je","Inversion with je is usually avoided"], ans: 3, exp: "Inversion with 'je' is stylistically awkward. 'Est-ce que je chante?' is preferred." },
+            { q: "What does 'Qu'est-ce que c'est?' mean?", opts: ["Who is it?","What is it?","Where is it?","How is it?"], ans: 1, exp: "'Qu'est-ce que c'est?' = What is it? — a fundamental French question." },
+            { q: "What does 'Qui est-ce?' mean?", opts: ["What is this?","Where is this?","Who is this?","When is this?"], ans: 2, exp: "'Qui est-ce?' = Who is this/that?" },
+            { q: "The question word 'Où' means:", opts: ["When","Why","Where","How"], ans: 2, exp: "'Où' = where. E.g. Où habites-tu? (Where do you live?)" },
+            { q: "The question word 'Quand' means:", opts: ["Where","How","Why","When"], ans: 3, exp: "'Quand' = when. E.g. Quand arrives-tu? (When are you arriving?)" },
+            { q: "The question word 'Comment' means:", opts: ["Why","How / What (name)","When","Where"], ans: 1, exp: "'Comment' = how. Also used in: Comment vous appelez-vous? (What is your name?)" },
+            { q: "The question word 'Pourquoi' means:", opts: ["How","Where","When","Why"], ans: 3, exp: "'Pourquoi' = why. E.g. Pourquoi tu pleures? (Why are you crying?)" },
+            { q: "The question word 'Combien' means:", opts: ["What","How much/many","Why","Who"], ans: 1, exp: "'Combien' = how much / how many. E.g. Combien coûte ce livre?" },
+            { q: "In the inversion question 'Parle-t-il français?', what is the role of '-t-'?", opts: ["It is the verb ending","It is inserted for euphony between two vowels","It marks past tense","It is a pronoun"], ans: 1, exp: "'-t-' is inserted between a verb ending in a vowel and 'il/elle/on' to avoid two vowels clashing: parle-t-il, mange-t-elle." },
+            { q: "Which is a correctly formed inversion question?", opts: ["Tu parles-vous?","Parlez-vous français?","Parle-tu français?","Vous parle français?"], ans: 1, exp: "'Parlez-vous français?' — the verb comes first, then the pronoun, connected by a hyphen." },
+            { q: "How do you ask 'Do you have a pen?' using 'Est-ce que'?", opts: ["Est-ce que vous avez un stylo?","Avez-vous est-ce que un stylo?","Vous avez est-ce que un stylo?","Est-ce que stylo vous avez?"], ans: 0, exp: "'Est-ce que + normal sentence' = question. Est-ce que vous avez un stylo?" },
+            { q: "The question 'Combien y a-t-il d'étudiants?' asks about:", opts: ["The location of students","The number of students","The names of students","The age of students"], ans: 1, exp: "'Combien' asks about quantity. How many students are there?" },
+            { q: "Which question word asks about a reason?", opts: ["Combien","Quand","Pourquoi","Où"], ans: 2, exp: "'Pourquoi' = why — it asks for a reason or cause." },
+            { q: "A declarative sentence becomes a question with a question mark when:", opts: ["You add 'est-ce que' at the end","The word order is inverted but no question mark","Spoken with rising intonation and written with '?'","A question word is added at the start without punctuation change"], ans: 2, exp: "The simplest informal method: keep declarative word order, add a question mark and use rising intonation when speaking." },
+          ],
+          mistakes: [
+            "Forgetting to insert '-t-' in inversion when the verb ends in a vowel and the pronoun begins with one: 'parle-il' → 'parle-t-il'.",
+            "Using inversion with 'je' — this is grammatically awkward. Use 'Est-ce que je...?' instead.",
+            "Confusing 'Qui' (who) with 'Que/Qu'est-ce que' (what) in question formation.",
+            "Writing 'Pourquoi que...' — 'pourquoi' does not need 'que' added after it.",
+            "Forgetting the hyphen in inversion: writing 'Parlez vous' instead of 'Parlez-vous'.",
+          ],
+          tricks: [
+            "The '-t-' euphonic insertion is a very common MCQ topic. Rule: inserted between vowel-ending verb and il/elle/on.",
+            "Examiners give a statement and ask you to form a question three ways (intonation, est-ce que, inversion) — practise all three.",
+            "Question word association is tested: Où=where, Quand=when, Comment=how, Pourquoi=why, Combien=how much/many, Qui=who.",
+            "A classic trick: 'Qu'est-ce que c'est?' vs 'Qu'est-ce qui...?' — the subject vs object distinction in questions.",
+            "Inversion with compound subjects (noun + pronoun): 'Marie parle-t-elle français?' — the noun stays, pronoun is added for inversion.",
+          ]
+        },
+        {
+          id: "5-3",
+          name: "Les Phrases Complexes",
+          sub: "Complex Sentences",
+          icon: "🔨",
+          topics: "Conjunctions · Relative clauses: qui, que, où · Subordinate clauses",
+          questions: [
+            { q: "A complex sentence contains:", opts: ["Two independent clauses joined by a coordinating conjunction","One independent clause and at least one subordinate clause","Three or more subjects","Only relative clauses"], ans: 1, exp: "A complex sentence has an independent (main) clause and one or more subordinate (dependent) clauses." },
+            { q: "The relative pronoun 'qui' replaces:", opts: ["A direct object","The subject of the relative clause","An indirect object","A location"], ans: 1, exp: "'Qui' is a subject relative pronoun. E.g. L'homme qui parle... (The man who is speaking...)" },
+            { q: "The relative pronoun 'que' replaces:", opts: ["The subject","The direct object of the relative clause","An indirect object","A possessive"], ans: 1, exp: "'Que' (or 'qu'' before a vowel) is the direct object relative pronoun. E.g. Le livre que je lis... (The book that I am reading...)" },
+            { q: "The relative pronoun 'où' is used to replace:", opts: ["A person","A direct object","A place or time expression","A possessive"], ans: 2, exp: "'Où' = where / in which. E.g. La ville où j'habite... (The city where I live...)" },
+            { q: "In 'L'homme qui parle est mon père', 'qui' refers to:", opts: ["father","man","speaks","my"], ans: 1, exp: "'Qui' refers back to 'l'homme' (the man) — its antecedent." },
+            { q: "In 'C'est le livre que j'ai acheté', 'que' is:", opts: ["A conjunction","A relative pronoun (direct object)","A subject pronoun","A question word"], ans: 1, exp: "'Que' is a relative pronoun replacing 'le livre' as the direct object of 'acheter'." },
+            { q: "Choose the correct sentence:", opts: ["C'est la femme qui je connais","C'est la femme que je connais","C'est la femme où je connais","C'est la femme dont je connais"], ans: 1, exp: "'Que' is used because 'la femme' is the direct object of 'connaître' in the relative clause." },
+            { q: "What is a subordinate clause?", opts: ["A clause that can stand alone","A clause that depends on the main clause for its meaning","A clause with no verb","A type of question"], ans: 1, exp: "A subordinate clause cannot stand alone — it depends on the main clause to make complete sense." },
+            { q: "In 'Je sais que tu as raison', the subordinate clause is:", opts: ["Je sais","que tu as raison","tu as","raison"], ans: 1, exp: "'Que tu as raison' is a noun clause (subordinate) introduced by the conjunction 'que'." },
+            { q: "What introduces a relative clause?", opts: ["A preposition","A relative pronoun (qui, que, où)","A demonstrative adjective","An adverb"], ans: 1, exp: "Relative clauses are introduced by relative pronouns: qui, que, où (and dont, lequel)." },
+            { q: "Which sentence uses 'où' correctly as a relative pronoun?", opts: ["C'est la ville qui j'aime","C'est la ville que j'habite","C'est la ville où j'habite","C'est la ville dont j'habite"], ans: 2, exp: "'Où' replaces a place: C'est la ville où j'habite (the city where I live)." },
+            { q: "The difference between 'qui' and 'que' is:", opts: ["Qui is for things, que is for people","Qui is subject, que is direct object in relative clauses","Qui is plural, que is singular","They are interchangeable"], ans: 1, exp: "In relative clauses: 'qui' = subject; 'que' = direct object. The distinction is about grammatical function." },
+            { q: "In a complex sentence, the main clause:", opts: ["Cannot stand alone","Can stand alone and expresses the main idea","Is always a question","Has no subject"], ans: 1, exp: "The main clause is independent — it can stand alone and expresses the central idea." },
+            { q: "Identify the relative clause: 'La musique que j'écoute est belle'", opts: ["La musique","que j'écoute","est belle","j'écoute est belle"], ans: 1, exp: "'Que j'écoute' is the relative clause modifying 'La musique'." },
+            { q: "Which is correct? 'L'étudiant ___ travaille bien réussira'", opts: ["que","où","qui","dont"], ans: 2, exp: "'Qui' is correct because 'l'étudiant' is the subject of 'travailler' in the relative clause." },
+            { q: "What does a subordinating conjunction do?", opts: ["Connects two independent clauses equally","Introduces a subordinate clause, making it depend on the main clause","Replaces a noun in a clause","Only connects time expressions"], ans: 1, exp: "Subordinating conjunctions (que, parce que, quand, si, comme) introduce dependent clauses." },
+            { q: "In 'Il réussit parce qu'il travaille', the subordinate clause is:", opts: ["Il réussit","parce qu'il travaille","réussit parce","qu'il"], ans: 1, exp: "'Parce qu'il travaille' is the causal subordinate clause introduced by 'parce que'." },
+          ],
+          mistakes: [
+            "Using 'qui' for direct objects: writing 'le livre qui j'achète' instead of 'le livre que j'achète'.",
+            "Confusing relative 'où' (where) with question word 'où' — context determines which it is.",
+            "Using 'que' for subjects: writing 'l'homme que parle' instead of 'l'homme qui parle'.",
+            "Thinking a subordinate clause can always stand alone — it cannot; it is dependent.",
+            "Forgetting elision: writing 'la femme que elle aime' instead of 'la femme qu'elle aime'.",
+          ],
+          tricks: [
+            "The qui/que distinction is the most tested grammar point in relative clauses. Key: qui=subject, que=object.",
+            "Examiners give a sentence with a blank and ask for qui, que, or où — identify the grammatical role of the antecedent in the relative clause.",
+            "A typical complex question: combine two simple sentences using a relative pronoun. Know which pronoun to use.",
+            "Examiners may test 'dont' (of which/whose) at advanced level — know it replaces 'de + noun'.",
+            "Long sentences with multiple clauses: identify main vs subordinate. The main clause makes sense alone; the subordinate does not.",
+          ]
+        },
+        {
+          id: "5-4",
+          name: "La Lecture",
+          sub: "Reading",
+          icon: "📰",
+          topics: "Reading comprehension · Main ideas · Responding to comprehension questions",
+          questions: [
+            { q: "The first step in reading a French text for comprehension is:", opts: ["Translate word by word","Look up every unknown word","Read the whole passage first for general meaning","Skip to the questions"], ans: 2, exp: "Reading the whole passage first gives you global understanding before focusing on details." },
+            { q: "In a reading comprehension, 'l'idée principale' refers to:", opts: ["A detail in the text","The main idea of the text","A list of vocabulary","The title only"], ans: 1, exp: "'L'idée principale' = the main idea — the central message or point of the passage." },
+            { q: "When a comprehension question asks 'Vrai ou Faux?', what are you expected to do?", opts: ["Translate the sentence","Identify whether the statement is true or false based on the text","Write a paragraph","Give an opinion"], ans: 1, exp: "Vrai ou Faux (True or False) questions test whether information in the statement matches the text." },
+            { q: "The instruction 'Répondez aux questions en français' means:", opts: ["Answer in English","Translate the questions","Answer the questions in French","Write a summary in French"], ans: 2, exp: "'Répondez aux questions en français' = Answer the questions in French." },
+            { q: "Context clues in reading help you:", opts: ["Ignore unknown words","Guess the meaning of unfamiliar words","Always use a dictionary","Skip difficult sentences"], ans: 1, exp: "Context clues — surrounding words, sentences, and the overall topic — help you deduce the meaning of unknown words." },
+            { q: "What is a 'passage de lecture'?", opts: ["A grammar exercise","A reading text or extract for comprehension","A writing assignment","A listening exercise"], ans: 1, exp: "'Un passage de lecture' = a reading passage — a text selected for reading practice." },
+            { q: "The instruction 'Trouvez dans le texte' means:", opts: ["Translate the text","Find in the text","Summarise the text","Write about the text"], ans: 1, exp: "'Trouvez dans le texte' = Find in the text — you must locate specific information in the passage." },
+            { q: "When asked to identify the main idea of a paragraph, you should:", opts: ["Copy the first sentence","Paraphrase the central point in your own words","List all verbs","Translate all adjectives"], ans: 1, exp: "The main idea is the central point. You should state it in your own words, not merely copy a sentence." },
+            { q: "A good strategy for unknown vocabulary in a reading is:", opts: ["Stop reading entirely","Guess from context and continue","Translate every word","Ignore the sentence"], ans: 1, exp: "Context reading is the most efficient strategy — use surrounding information to infer meaning." },
+            { q: "The question 'De quoi parle le texte?' asks:", opts: ["Who is in the text?","What is the text about? (topic/subject)","When was it written?","Where does the story happen?"], ans: 1, exp: "'De quoi parle le texte?' = What is the text about? — asks for the topic/subject." },
+            { q: "If a comprehension question begins with 'Selon le texte...', it means:", opts: ["In your opinion...","According to the text...","Outside the text...","Translate..."], ans: 1, exp: "'Selon le texte' = According to the text — your answer must come from the text, not personal opinion." },
+            { q: "What does 'résumez le texte' instruct you to do?", opts: ["Copy the text","Summarise the text in your own words","Translate it word by word","Write comprehension questions"], ans: 1, exp: "'Résumez' = summarise — write a shorter version capturing the main ideas in your own words." },
+            { q: "Why is vocabulary range important in reading comprehension?", opts: ["To write longer answers","To understand more of the text without a dictionary","To count words","To spell correctly"], ans: 1, exp: "Wider vocabulary means less dependence on a dictionary and better overall comprehension speed." },
+            { q: "When a question asks 'Pourquoi...?' in a comprehension, your answer should:", opts: ["Give a location","Give a time","Explain a reason","Give a person's name"], ans: 2, exp: "'Pourquoi?' = why — the answer must explain a reason or cause from the text." },
+            { q: "Reading French texts regularly helps you:", opts: ["Only improve writing","Only improve speaking","Improve vocabulary, grammar, and comprehension simultaneously","Only improve listening"], ans: 2, exp: "Regular reading exposure improves all aspects of language: vocabulary, grammar, sentence structure, and comprehension." },
+            { q: "What does 'le titre' mean?", opts: ["the author","the summary","the title","the chapter"], ans: 2, exp: "'Le titre' = the title." },
+            { q: "When answering comprehension questions in French, you should:", opts: ["Answer in point form only","Write complete sentences in French","Only use words from the text","Answer in English then translate"], ans: 1, exp: "Comprehension answers should be complete sentences in French, using your own words where possible." },
+          ],
+          mistakes: [
+            "Translating word-by-word instead of reading for global meaning first.",
+            "Answering 'Selon le texte' questions with personal opinions instead of text-based evidence.",
+            "Writing incomplete sentences in comprehension answers when full sentences are required.",
+            "Confusing 'Vrai' and 'Faux' by not checking the text carefully before answering.",
+            "Not paraphrasing for 'résumez' questions — copying verbatim instead of summarising.",
+          ],
+          tricks: [
+            "Examiners test reading instructions in French: 'Répondez en français', 'Trouvez dans le texte', 'Selon le texte' — know what each requires.",
+            "'De quoi parle le texte?' is a classic first question in comprehension — prepare a structured topic sentence answer.",
+            "Vrai/Faux questions often include a statement that is almost-but-not-quite-right — read carefully.",
+            "Questions with 'Pourquoi?' require a 'Parce que...' answer — examiners check for the causal connector.",
+            "The 'find the main idea' question is answered by identifying what the whole passage is about, not just one sentence.",
+          ]
+        },
+      ]
+    },
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  APP STATE
+// ═══════════════════════════════════════════════════════════════
+let currentModule = null;
+let currentUnit = null;
+let examState = {
+  questions: [],
+  current: 0,
+  score: 0,
+  wrong: 0,
+  startTime: null,
+  qCount: 5,
+  timerSec: null,
+  timerInterval: null,
+  answered: false,
+  config: { qcount: '5', timer: 'none' }
+};
+
+// ─── localStorage helpers ───
+function saveProgress(unitId, score, total) {
+  const key = `ze_frn101_${unitId}`;
+  const existing = JSON.parse(localStorage.getItem(key) || '{"best":0,"attempts":0}');
+  const pct = Math.round((score / total) * 100);
+  if (pct > existing.best) existing.best = pct;
+  existing.attempts = (existing.attempts || 0) + 1;
+  existing.last = pct;
+  localStorage.setItem(key, JSON.stringify(existing));
+  updateStats();
+}
+
+function getProgress(unitId) {
+  return JSON.parse(localStorage.getItem(`ze_frn101_${unitId}`) || '{"best":0,"attempts":0}');
+}
+
+function updateStats() {
+  let totalAttempted = 0;
+  let totalUnits = 0;
+  COURSE.modules.forEach(m => m.units.forEach(u => {
+    totalUnits++;
+    const p = getProgress(u.id);
+    if (p.attempts > 0) totalAttempted++;
+  }));
+  const pct = Math.round((totalAttempted / totalUnits) * 100);
+  const el = document.getElementById('stat-done');
+  if (el) el.textContent = pct + '%';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER HOME
+// ═══════════════════════════════════════════════════════════════
+function renderHome() {
+  const grid = document.getElementById('modules-grid');
+  grid.innerHTML = '';
+  COURSE.modules.forEach((mod, i) => {
+    const totalUnits = mod.units.length;
+    let attempted = 0;
+    mod.units.forEach(u => { if (getProgress(u.id).attempts > 0) attempted++; });
+    const pct = Math.round((attempted / totalUnits) * 100);
+
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.innerHTML = `
+      <div class="module-num">${mod.num}</div>
+      <div class="module-name">${mod.icon} ${mod.name}</div>
+      <div class="module-sub">${mod.sub}</div>
+      <div class="module-progress"><div class="module-progress-fill" style="width:${pct}%"></div></div>
+      <div class="module-meta">
+        <span class="module-units">${totalUnits} units · ${totalUnits * 17} questions</span>
+        <span class="module-score">${pct}% done</span>
+      </div>
+    `;
+    card.onclick = () => openModule(i);
+    grid.appendChild(card);
+  });
+  updateStats();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  OPEN MODULE
+// ═══════════════════════════════════════════════════════════════
+function openModule(modIdx) {
+  currentModule = COURSE.modules[modIdx];
+  document.getElementById('mod-screen-title').textContent = `${currentModule.num} — ${currentModule.name}`;
+  document.getElementById('mod-screen-sub').textContent = currentModule.sub;
+
+  const list = document.getElementById('units-list');
+  list.innerHTML = '';
+  currentModule.units.forEach((unit, i) => {
+    const p = getProgress(unit.id);
+    const card = document.createElement('div');
+    card.className = 'unit-card';
+    card.innerHTML = `
+      <div class="unit-icon">${unit.icon}</div>
+      <div class="unit-info">
+        <div class="unit-name">${unit.name}</div>
+        <div class="unit-detail">${unit.topics}</div>
+      </div>
+      ${p.best > 0 ? `<span class="unit-score-badge">${p.best}%</span>` : ''}
+      <span class="unit-arrow">›</span>
+    `;
+    card.onclick = () => openUnit(i);
+    list.appendChild(card);
+  });
+
+  showScreen('module-screen');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  OPEN UNIT
+// ═══════════════════════════════════════════════════════════════
+function openUnit(unitIdx) {
+  currentUnit = currentModule.units[unitIdx];
+  document.getElementById('unit-screen-title').textContent = currentUnit.name;
+  document.getElementById('unit-screen-sub').textContent = currentUnit.sub;
+  document.getElementById('unit-hero-tag').textContent = `${currentModule.num} · Unit ${unitIdx + 1}`;
+  document.getElementById('unit-hero-title').textContent = `${currentUnit.name} — ${currentUnit.sub}`;
+  document.getElementById('unit-hero-sub').textContent = currentUnit.topics;
+  document.getElementById('unit-back-btn').onclick = () => showScreen('module-screen');
+
+  // Render study questions
+  const ql = document.getElementById('study-questions-list');
+  ql.innerHTML = '';
+  currentUnit.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'study-question';
+    div.innerHTML = `
+      <span class="q-num">Q${i + 1} of 17</span>
+      <div class="q-text">${q.q}</div>
+      <div class="q-answer" id="sa-${i}">✅ ${q.opts[q.ans]}<br><small style="opacity:0.8">${q.exp}</small></div>
+      <button class="reveal-btn" onclick="revealAnswer(${i})">Reveal Answer</button>
+    `;
+    ql.appendChild(div);
+  });
+
+  // Render mistakes
+  const ml = document.getElementById('mistakes-list');
+  ml.innerHTML = '';
+  currentUnit.mistakes.forEach((m, i) => {
+    const div = document.createElement('div');
+    div.className = 'tip-card mistake';
+    div.innerHTML = `<span class="tip-icon">❌</span><div class="tip-text"><span class="tip-label">Mistake #${i+1}</span>${m}</div>`;
+    ml.appendChild(div);
+  });
+
+  // Render tricks
+  const tl = document.getElementById('tricks-list');
+  tl.innerHTML = '';
+  currentUnit.tricks.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'tip-card trick';
+    div.innerHTML = `<span class="tip-icon">🎯</span><div class="tip-text"><span class="tip-label">Trick #${i+1}</span>${t}</div>`;
+    tl.appendChild(div);
+  });
+
+  // Reset exam tab
+  resetExamTab();
+
+  // Switch to study tab
+  switchTab('study');
+
+  showScreen('unit-screen');
+}
+
+function revealAnswer(i) {
+  const el = document.getElementById(`sa-${i}`);
+  el.classList.toggle('visible');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════
+function switchTab(tabName) {
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+  document.getElementById(`tab-${tabName}`).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  EXAM MODE
+// ═══════════════════════════════════════════════════════════════
+function selectConfig(el, type) {
+  el.parentElement.querySelectorAll('.config-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  examState.config[type] = el.dataset[type] || el.dataset.timer || el.dataset.qcount;
+  // store the right value
+  if (type === 'qcount') examState.config.qcount = el.dataset.qcount;
+  if (type === 'timer') examState.config.timer = el.dataset.timer;
+}
+
+function resetExamTab() {
+  document.getElementById('exam-setup').style.display = 'block';
+  document.getElementById('exam-active').classList.remove('visible');
+  document.getElementById('results-screen').classList.remove('visible');
+  examState.config = { qcount: '5', timer: 'none' };
+  document.querySelectorAll('.config-opt').forEach(o => o.classList.remove('selected'));
+  const opts = document.querySelectorAll('.config-opt');
+  if (opts.length >= 1) opts[0].classList.add('selected');
+  if (opts.length >= 4) opts[3].classList.add('selected');
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam() {
+  const qCount = parseInt(examState.config.qcount) || 5;
+  const timerVal = examState.config.timer || 'none';
+
+  const shuffled = shuffle(currentUnit.questions).slice(0, qCount);
+  examState.questions = shuffled;
+  examState.current = 0;
+  examState.score = 0;
+  examState.wrong = 0;
+  examState.qCount = qCount;
+  examState.timerSec = timerVal === 'none' ? null : parseInt(timerVal);
+  examState.startTime = Date.now();
+  examState.answered = false;
+
+  document.getElementById('exam-setup').style.display = 'none';
+  document.getElementById('exam-active').classList.add('visible');
+  document.getElementById('results-screen').classList.remove('visible');
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = examState.questions[examState.current];
+  examState.answered = false;
+
+  // Progress
+  const pct = (examState.current / examState.qCount) * 100;
+  document.getElementById('exam-prog').style.width = pct + '%';
+  document.getElementById('exam-counter').textContent = `Q ${examState.current + 1} / ${examState.qCount}`;
+
+  // Question text
+  document.getElementById('exam-q-text').textContent = q.q;
+
+  // Options
+  const letters = ['A','B','C','D'];
+  const opts = document.getElementById('exam-options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'exam-opt';
+    div.setAttribute('data-idx', i);
+    div.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    div.onclick = () => selectAnswer(i, q.ans);
+    opts.appendChild(div);
+  });
+
+  // Hide explanation and next
+  document.getElementById('exam-explanation').classList.remove('visible');
+  document.getElementById('next-btn').classList.remove('visible');
+  document.getElementById('next-btn').textContent = examState.current < examState.qCount - 1 ? 'Next Question →' : 'See Results →';
+
+  // Timer
+  clearInterval(examState.timerInterval);
+  const timerEl = document.getElementById('exam-timer');
+  if (examState.timerSec) {
+    let remaining = examState.timerSec;
+    timerEl.style.display = 'block';
+    timerEl.textContent = `⏱ ${remaining}`;
+    examState.timerInterval = setInterval(() => {
+      remaining--;
+      timerEl.textContent = `⏱ ${remaining}`;
+      if (remaining <= 0) {
+        clearInterval(examState.timerInterval);
+        if (!examState.answered) autoExpire(q.ans);
+      }
+    }, 1000);
+  } else {
+    timerEl.style.display = 'none';
+  }
+}
+
+function selectAnswer(selected, correct) {
+  if (examState.answered) return;
+  examState.answered = true;
+  clearInterval(examState.timerInterval);
+
+  const opts = document.querySelectorAll('.exam-opt');
+  opts.forEach(o => {
+    o.classList.add('disabled');
+    const idx = parseInt(o.getAttribute('data-idx'));
+    if (idx === correct) o.classList.add('correct');
+    else if (idx === selected && selected !== correct) o.classList.add('wrong');
+  });
+
+  if (selected === correct) {
+    examState.score++;
+  } else {
+    examState.wrong++;
+  }
+
+  const exp = document.getElementById('exam-explanation');
+  exp.textContent = examState.questions[examState.current].exp;
+  exp.classList.add('visible');
+  document.getElementById('next-btn').classList.add('visible');
+}
+
+function autoExpire(correct) {
+  if (examState.answered) return;
+  examState.answered = true;
+  examState.wrong++;
+  const opts = document.querySelectorAll('.exam-opt');
+  opts.forEach(o => {
+    o.classList.add('disabled');
+    if (parseInt(o.getAttribute('data-idx')) === correct) o.classList.add('correct');
+  });
+  const exp = document.getElementById('exam-explanation');
+  exp.textContent = '⏰ Time up! ' + examState.questions[examState.current].exp;
+  exp.classList.add('visible');
+  document.getElementById('next-btn').classList.add('visible');
+}
+
+function nextQuestion() {
+  examState.current++;
+  if (examState.current >= examState.qCount) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  clearInterval(examState.timerInterval);
+  document.getElementById('exam-active').classList.remove('visible');
+
+  const elapsed = Math.round((Date.now() - examState.startTime) / 1000);
+  const pct = Math.round((examState.score / examState.qCount) * 100);
+
+  let emoji = '😔', title = 'Keep Practising!';
+  if (pct >= 90) { emoji = '🏆'; title = 'Outstanding!'; }
+  else if (pct >= 75) { emoji = '🎉'; title = 'Excellent Work!'; }
+  else if (pct >= 60) { emoji = '👍'; title = 'Good Effort!'; }
+  else if (pct >= 40) { emoji = '📚'; title = 'Keep Studying!'; }
+
+  document.getElementById('results-emoji').textContent = emoji;
+  document.getElementById('results-title').textContent = title;
+  document.getElementById('results-score-big').textContent = `${examState.score}/${examState.qCount}`;
+  document.getElementById('results-label').textContent = `You scored ${pct}% on ${currentUnit.name}`;
+  document.getElementById('rb-correct').textContent = examState.score;
+  document.getElementById('rb-wrong').textContent = examState.wrong;
+  document.getElementById('rb-pct').textContent = pct + '%';
+  document.getElementById('rb-time').textContent = elapsed + 's';
+
+  saveProgress(currentUnit.id, examState.score, examState.qCount);
+  document.getElementById('results-screen').classList.add('visible');
+}
+
+function retryExam() {
+  document.getElementById('results-screen').classList.remove('visible');
+  startExam();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  clearInterval(examState.timerInterval);
+  renderHome();
+  showScreen('home');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  renderHome();
+  updateStats();
+});
+</script>
+</body>
+</html>
